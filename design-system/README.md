@@ -63,4 +63,4 @@ de `styles.css`. Les composants, le guide et le concept suivent automatiquement.
 
 Dans `index.html`, choisissez le langage (React est proposé en premier, l'appli MyCard étant en React),
 puis « Installer le design system » pour un prompt complet, ou « Copier comme prompt » sur un composant.
-Ce design system **n'est pas encore appliqué** à l'appli `app/` : c'est une référence à valider d'abord.
+Il est appliqué à l'appli par `app/src/styles/ds.css` (thème Nuit par défaut + formes iOS pour tous les thèmes).

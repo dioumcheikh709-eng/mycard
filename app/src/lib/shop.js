@@ -40,7 +40,7 @@ export function luckRGB(l){const st=RARITIES.map(r=>hex2rgb(r.c)),p=Math.min(RN,
 export const flashOf=i=>.08+.72*Math.pow(i/(RN||1),1.6);
 
 /* Thèmes de l'appli : noir et blanc (classiques) sont gratuits, les autres s'achètent avec des Card Coins. */
-export const THEME_SHOP=[{k:'black',price:0},{k:'white',price:0},{k:'blue',price:250},{k:'red',price:250},{k:'violet',price:350},{k:'green',price:350},{k:'rainbow',price:600}];
+export const THEME_SHOP=[{k:'night',price:0},{k:'black',price:0},{k:'white',price:0},{k:'blue',price:250},{k:'red',price:250},{k:'violet',price:350},{k:'green',price:350},{k:'rainbow',price:600}];
 export const themePrice=k=>(THEME_SHOP.find(t=>t.k===k)||{price:0}).price;
 
 /* MyCard+ : abonnement mensuel. 9 boosters gratuits par jour, tous les thèmes, −15 % sur les Card Coins.

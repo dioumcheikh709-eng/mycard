@@ -11,6 +11,8 @@ Application **React** pour créer, personnaliser et collectionner des cartes hol
 | `app/` | **Code source** de l'application (React + Vite). C'est ici qu'on travaille. |
 | `app/src/screens/` | Écrans : accueil, bibliothèque, studio (carte + personnalisation), concours, boutique, profil. |
 | `app/src/lib/` | Moteurs sans React : effets holo et fluidité (`fxEngine.js`), dessin PNG/GIF (`draw.js`, `gif.js`), ouverture des boosters (`packOpen.js`), stockage, concours. |
+| `app/src/styles/ds.css` | Couche **design system** appliquée à l'appli : thème Nuit et formes iOS des composants communs (tous thèmes). |
+| `design-system/` | **Design system** de référence « Nuit bleutée, verre givré » (iOS HIG) : tokens, guide vivant, concept, icônes. |
 | `app/ios/`, `app/android/` | Projets natifs générés par Capacitor (à ouvrir dans Xcode / Android Studio). |
 | `index.html` | **Version construite** (un seul fichier), générée par `npm run build`. Ne pas modifier à la main. |
 | `universal-cards.js` | Cartes de la bibliothèque universelle (les modérateurs y collent les nouvelles cartes). |
@@ -185,6 +187,7 @@ Dans les applis iOS et Android, il devra passer par les abonnements de l'App Sto
 ## Thèmes
 | Thème | Prix | Style |
 |---|---|---|
+| **Nuit** (par défaut) | gratuit | bleu-noir uni et verre givré, une seule teinte bleue pour les actions (design system) |
 | Noir, Blanc | gratuits | classiques, couleur unie (sans dégradé ni fond animé), façon iOS |
 | Bleu, Rouge | 250 Card Coins | dégradé et fond animé |
 | Violet, Vert | 350 Card Coins | dégradé et fond animé |
@@ -192,7 +195,11 @@ Dans les applis iOS et Android, il devra passer par les abonnements de l'App Sto
 
 Les thèmes payants s'achètent dans la **Boutique → Thèmes** (si le solde manque, les offres de Card Coins sont proposées, puis le thème
 s'achète et s'applique). Ils sont gardés **par joueur** (`mycard-themes:<pseudo>`). Dans le Profil, un thème verrouillé affiche un cadenas
-et son prix, et renvoie vers la boutique. Prix réglables dans `THEME_SHOP` (`app/src/lib/shop.js`), couleurs dans `app/src/styles/app.css`.
+et son prix, et renvoie vers la boutique. Prix réglables dans `THEME_SHOP` (`app/src/lib/shop.js`), couleurs dans `app/src/styles/app.css` (thème Nuit : `app/src/styles/ds.css`).
+
+Tous les thèmes partagent les formes du design system (`design-system/`, appliqué par `app/src/styles/ds.css`) : Inter pour le texte,
+Barlow Condensed pour les grands titres, boutons en pilule, listes groupées arrondies, feuilles et alertes façon iOS, barre d'onglets en verre.
+Chaque thème ne change que les couleurs. Un joueur qui avait l'ancien Noir par défaut passe une fois en Nuit ; il peut revenir au Noir dans le Profil.
 
 ## Langues
 Interface en **français, anglais, espagnol, allemand et arabe** (RTL pris en charge). Après le pseudo, un écran propose de choisir la langue une seule fois ; elle reste modifiable ensuite via le bouton 🌐 (bibliothèque et fiche de carte). Le texte imprimé *sur* la carte (HP, Ability, weakness/resistance/retreat…) reste volontairement en anglais, comme une vraie carte à collectionner.

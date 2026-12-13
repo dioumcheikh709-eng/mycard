@@ -86,7 +86,7 @@ function confetti(cv) {
 
 const TILES = [
   { k: 'boost', big: () => '×' + MEMBER_DROPS, label: 'member.t1' },
-  { k: 'themes', big: () => '7', label: 'member.t2' },
+  { k: 'themes', big: () => String(THEME_SHOP.length), label: 'member.t2' },
   { k: 'coins', big: () => '−' + Math.round(MEMBER.discount * 100) + '%', label: 'member.t3' },
   { k: 'gold', big: () => tr('fx.gold'), label: 'member.t4' },
   { k: 'name', big: () => 'Aa', label: 'member.t5' },

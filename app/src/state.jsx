@@ -32,7 +32,8 @@ export function AppProvider({ children }) {
   const [toastMsg, setToastMsg] = useState(null);
   const [alert, setAlert] = useState(null);
   const [gAcct, setGAcct] = useState(null);
-  const [theme, setThemeState] = useState(() => { const v = lsGet('mycard-theme'); return THEMES.includes(v) ? v : 'black'; });
+  /* thème Nuit (design system) par défaut ; l'ancien noir par défaut passe une fois en Nuit */
+  const [theme, setThemeState] = useState(() => { let v = lsGet('mycard-theme'); if (v === 'black' && lsGet('mycard-ds') !== '1') v = 'night'; lsSet('mycard-ds', '1'); return THEMES.includes(v) ? v : 'night'; });
   const [owned, setOwned] = useState([]);
   const [avatar, setAvatarState] = useState(null);
   const [shopFocus, setShopFocus] = useState(null);
@@ -62,7 +63,7 @@ export function AppProvider({ children }) {
     hydrateImages(d).then(() => { setReady(true); setDeck(x => [...x]); });
     setCoinsState(readCoins()); setTab('library'); setStudio(null); setPhase('app');
     const o = readOwned(), mt = memberUntil(); setOwned(o); setAvatarState(lsGet(avatarKey())); setMemberTs(mt);
-    setThemeState(t => (themePrice(t) === 0 || o.includes(t) || mt > Date.now()) ? t : 'black');   /* thème payant pas encore acheté par ce joueur : retour au noir */
+    setThemeState(t => (themePrice(t) === 0 || o.includes(t) || mt > Date.now()) ? t : 'night');   /* thème payant pas encore acheté par ce joueur : retour au thème Nuit */
   }, [setDeck]);
   const logout = useCallback(() => { setStudio(null); setPhase('login'); }, []);
 
@@ -114,9 +115,9 @@ export function AppProvider({ children }) {
   /* -------- réglages -------- */
   const setLang = useCallback(code => { if (setLangCode(code)) { clearThumbMem(); bump(); } }, [bump]);
   const canUse = useCallback(code => themePrice(code) === 0 || owned.includes(code) || member, [owned, member]);   /* MyCard+ : tous les thèmes */
-  /* MyCard+ : abonnement (30 jours renouvelés) ; à la fin, un thème payant non acheté revient au noir */
+  /* MyCard+ : abonnement (30 jours renouvelés) ; à la fin, un thème payant non acheté revient au thème Nuit */
   const joinMember = useCallback(() => { const ts = Date.now() + MEMBER.days * 864e5; setMemberUntil(ts); setMemberTs(ts); }, []);
-  const endMember = useCallback(() => { setMemberUntil(0); setMemberTs(0); const o = readOwned(); setThemeState(t => (themePrice(t) === 0 || o.includes(t)) ? t : 'black'); }, []);
+  const endMember = useCallback(() => { setMemberUntil(0); setMemberTs(0); const o = readOwned(); setThemeState(t => (themePrice(t) === 0 || o.includes(t)) ? t : 'night'); }, []);
   const setTheme = useCallback(code => { if (!THEMES.includes(code) || !canUse(code)) return false; setThemeState(code); return true; }, [canUse]);
   useEffect(() => { lsSet('mycard-theme', theme); }, [theme]);
   /* achat d'un thème : renvoie 'ok', 'owned' ou 'short' (pas assez de Card Coins) */

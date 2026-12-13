@@ -1,0 +1,168 @@
+/* =====================================================================
+   MyCard — couche « design system » (voir design-system/ à la racine du dépôt)
+   Direction « Nuit bleutée, verre givré », référence Apple HIG.
+   Chargée APRÈS app.css : elle définit le thème Nuit (par défaut) et redonne
+   aux composants communs (boutons, listes, feuilles, alertes, onglets…) leur
+   forme iOS, pour TOUS les thèmes, à partir de tokens --ds-*.
+   Les sélecteurs commencent par :root:root pour passer devant les réglages
+   par thème d'app.css sans !important.
+   ===================================================================== */
+
+/* ---------- Tokens communs, dérivés des couleurs de chaque thème ---------- */
+:root{
+  --ds-font:Inter,Tajawal,system-ui,-apple-system,sans-serif;
+  --ds-label:var(--ink);
+  --ds-label2:var(--mute);
+  --ds-label3:color-mix(in srgb,var(--ink) 45%,transparent);
+  --ds-sep:var(--stroke);
+  --ds-fill2:var(--glass2);
+  --ds-fill3:var(--glass);
+  --ds-cell:var(--glass);
+  --ds-tint:var(--acc2);
+  --ds-tint-ink:var(--acc1);
+  --ds-tint-soft:rgba(var(--acc-rgb),.22);
+  --ds-destr:#D93A30; --ds-destr-ink:#FF6961;
+  --ds-mat-thin:rgba(var(--deep-rgb),.38);
+  --ds-mat-thick:rgba(var(--panel-rgb),.88);
+  --ds-mat-chrome:rgba(var(--panel-rgb),.82);
+  --ds-mat-sheet:rgba(var(--panel-rgb),.96);   /* feuilles : texte dense, presque opaque */
+  --ds-edge:rgba(255,255,255,.14);
+  --ds-hl:inset 0 1px 0 rgba(255,255,255,.10);
+  --ds-scrim:rgba(var(--shade-rgb),.55);
+  --ds-elev3:0 24px 60px rgba(var(--shade-rgb),.5),0 6px 18px rgba(0,0,0,.35);
+  --ds-r-cell:14px; --ds-r-card:22px;
+}
+
+/* ---------- Thème Nuit (gratuit, par défaut) ----------
+   Contrastes vérifiés : texte 17,6:1 · secondaire 7:1 · blanc sur bleu 5,07:1 · bleu texte 8,9:1 */
+:root[data-theme=night]{color-scheme:dark;
+  --bg:#070B1A;--ink:#EEF2FF;--bg-grad:#070B1A;--top:#070B1A;
+  --acc1:#7DB0FF;--acc2:#2B63F0;--acc-rgb:43,99,240;--deep-rgb:7,11,26;--panel-rgb:22,32,68;--shade-rgb:2,4,14;--hello:#7DB0FF;
+  --glass:rgba(130,150,230,.12);--glass2:rgba(130,150,230,.18);--stroke:rgba(160,180,255,.16);--mute:rgba(238,242,255,.62);
+  --field:rgba(130,150,230,.12);--line:rgba(160,180,255,.24);--chip:rgba(130,150,230,.16);--chip-on:#EEF2FF;--chip-on-ink:#070B1A;
+  --ds-label3:rgba(238,242,255,.45);--ds-cell:#111935;
+  --ds-mat-thin:rgba(22,32,68,.52);--ds-mat-thick:rgba(22,32,68,.80);--ds-mat-sheet:rgba(17,25,53,.95);--ds-mat-chrome:rgba(9,14,36,.80);
+  --ds-edge:rgba(200,215,255,.14);
+  --ds-elev3:0 24px 60px rgba(20,60,200,.35),0 6px 18px rgba(0,0,0,.45)}
+:root[data-theme=night] .bg i,:root[data-theme=night] .bg::after{display:none}
+
+/* Noir / Blanc : mêmes formes, couleurs iOS classiques */
+:root[data-theme=black]{--ds-cell:#1C1C1E;--ds-mat-sheet:rgba(28,28,30,.97);--ds-label3:rgba(235,235,245,.42);--ds-tint-ink:#4DA3FF;--ds-mat-thick:rgba(30,30,32,.9);--ds-mat-chrome:rgba(22,22,24,.86);--ds-mat-thin:rgba(40,40,44,.6);--ds-edge:rgba(255,255,255,.10)}
+:root[data-theme=white]{--ds-cell:#fff;--ds-mat-sheet:rgba(255,255,255,.97);--ds-label3:rgba(60,60,67,.55);--ds-tint-ink:#007AFF;--ds-destr:#D70015;--ds-destr-ink:#D70015;
+  --ds-mat-thin:rgba(255,255,255,.78);--ds-mat-thick:rgba(255,255,255,.94);--ds-mat-chrome:rgba(249,249,249,.9);
+  --ds-edge:rgba(0,0,0,.06);--ds-hl:inset 0 1px 0 rgba(255,255,255,.7);--ds-scrim:rgba(0,0,0,.30);--ds-elev3:0 20px 50px rgba(0,0,0,.18)}
+
+/* aperçus du thème Nuit (Boutique, Profil, MyCard+) */
+.theme-prev[data-t=night]{background:#070B1A;border-color:rgba(160,180,255,.2)}
+.theme-prev[data-t=night] i{background:rgba(238,242,255,.6)}
+.theme-prev[data-t=night] b{background:rgba(22,32,68,.9);box-shadow:inset 0 0 0 1px rgba(200,215,255,.18)}
+.tsw[data-t=night]{background:linear-gradient(135deg,#2B63F0,#0E1530 62%,#070B1A)}
+
+/* =====================================================================
+   COMPOSANTS (tous thèmes)
+   ===================================================================== */
+:root:root .app,:root:root body{font-family:var(--ds-font)}
+
+/* Boutons : pilule, Inter 600, une seule teinte d'action */
+:root:root .btn{font:600 16px/1.2 var(--ds-font);letter-spacing:-.2px;background:var(--ds-fill2);color:var(--ds-tint-ink);box-shadow:none}
+:root:root .btn.primary{background:var(--ds-tint);color:#fff;box-shadow:0 6px 20px rgba(var(--acc-rgb),.38)}
+:root:root .btn.danger{background:var(--ds-destr);color:#fff;box-shadow:none}
+:root:root .btn:disabled{opacity:.4;box-shadow:none}
+:root:root .btn.sm{font-size:15px}
+:root:root .theme-tile .btn.on{background:transparent;color:var(--ds-label);box-shadow:inset 0 0 0 1.5px var(--ds-sep)}
+:root:root .ibtn{border:0;background:var(--ds-fill2);color:var(--ds-label);width:40px;height:40px}
+:root:root .ibtn svg{width:21px;height:21px}
+:root:root .ibtn.dense-on{box-shadow:inset 0 0 0 2px var(--ds-tint-ink);color:var(--ds-tint-ink)}
+:root:root .chip{border:0;background:var(--ds-fill2);font:500 14px var(--ds-font);letter-spacing:0}
+:root:root .chip[aria-pressed=true]{background:var(--ds-tint);color:#fff}
+:root:root .link{color:var(--ds-tint-ink);font:400 15px var(--ds-font);text-decoration:none}
+
+/* En-tête d'écran : grand titre (Barlow Condensed), sous-titre Inter */
+:root:root .top .sub{font:400 15px/20px var(--ds-font);color:var(--ds-label2)}
+:root:root .top .hello{font:500 15px/20px var(--ds-font)}
+
+/* Listes groupées (inset-grouped iOS) */
+:root:root .group{border:0;border-radius:var(--ds-r-cell);background:var(--ds-cell)}
+:root:root .group-h{margin:18px 16px 6px;font:400 13px/18px var(--ds-font);letter-spacing:0;text-transform:uppercase;color:var(--ds-label2)}
+:root:root .row{min-height:44px;padding:11px 16px;font:400 17px/22px var(--ds-font);letter-spacing:-.4px}
+:root:root .row+.row{border-top:0;background-image:linear-gradient(var(--ds-sep),var(--ds-sep));background-repeat:no-repeat;background-size:calc(100% - 16px) 1px;background-position:100% 0}
+[dir=rtl]:root:root .row+.row,:root:root [dir=rtl] .row+.row{background-position:0 0}
+:root:root .row small{font:400 13px/18px var(--ds-font);letter-spacing:0;color:var(--ds-label2)}
+:root:root .row .chev{opacity:1;color:var(--ds-label3)}
+:root:root .note{font:400 13px/18px var(--ds-font);color:var(--ds-label2)}
+:root:root .demo{border-radius:var(--ds-r-cell);font:400 13px/18px var(--ds-font)}
+:root:root .sec-h{margin:18px 2px 0;font:700 22px/28px var(--ds-font);letter-spacing:-.3px}
+
+/* Choix (langue, thème) : tuiles pleines, sélection = anneau bleu */
+:root:root .seg button{border:0;background:var(--ds-cell);border-radius:12px;font:500 15px var(--ds-font);min-height:44px}
+:root:root .seg button[aria-pressed=true]{background:var(--ds-tint-soft);box-shadow:inset 0 0 0 2px var(--ds-tint-ink);border-color:transparent}
+
+/* Champs */
+:root:root .inp{border:0;border-radius:10px;background:var(--ds-fill3);min-height:44px;font:400 17px var(--ds-font)}
+:root:root .inp:focus{box-shadow:inset 0 0 0 1.5px var(--ds-tint-ink),0 0 0 4px var(--ds-tint-soft)}
+:root:root .search input{border:0;border-radius:10px;background:var(--ds-fill3);min-height:40px;font:400 17px var(--ds-font);letter-spacing:-.4px}
+:root:root .search input::placeholder{color:var(--ds-label3)}
+:root:root .search input:focus{box-shadow:inset 0 0 0 1.5px var(--ds-tint-ink)}
+:root:root .search svg{opacity:1;color:var(--ds-label3)}
+:root:root .ask{border:0;background:var(--ds-fill3)}
+:root:root .ask:focus-within{box-shadow:inset 0 0 0 1.5px var(--ds-tint-ink)}
+:root:root .send{background:var(--ds-tint)}
+:root:root .toggle{background:var(--ds-fill2)}
+:root:root .toggle[aria-checked=true]{background:#30D158}
+:root:root input[type=range]{accent-color:var(--ds-tint)}
+
+/* Barre d'onglets : matière chrome, onglet actif en bleu */
+:root:root .tabbar{background:var(--ds-mat-chrome);-webkit-backdrop-filter:blur(40px) saturate(170%);backdrop-filter:blur(40px) saturate(170%);border-top:1px solid var(--ds-sep)}
+:root:root .tab{opacity:1;color:var(--ds-label3);font:500 10.5px/1.2 var(--ds-font);letter-spacing:0;text-transform:none}
+:root:root .tab[aria-current=page]{color:var(--ds-tint-ink)}
+:root:root .tab[aria-current=page] svg{filter:none;transform:none;color:var(--ds-tint-ink)}
+:root:root .tab .badge{background:#FF453A;box-shadow:0 0 0 2px var(--bg)}
+:root:root .tab.create{color:var(--ds-label3)}
+:root:root .tab.create .plus{background:var(--ds-tint);box-shadow:0 6px 18px rgba(var(--acc-rgb),.45),0 0 0 4px var(--bg)}
+
+/* Bibliothèque : tuiles */
+:root:root .tile b{font:600 15px/20px var(--ds-font);letter-spacing:-.2px}
+:root:root .tile small{font:400 13px/18px var(--ds-font);color:var(--ds-label2)}
+:root:root .tile.new .tcov{border-color:var(--ds-sep);background:var(--ds-fill3);border-radius:var(--ds-r-cell)}
+:root:root .grid.dense .tile b{font-size:12.5px;line-height:16px}
+
+/* Feuilles : matière épaisse, coins 22, poignée */
+:root:root .scrim{background:var(--ds-scrim)}
+:root:root .sheet{background:var(--ds-mat-sheet);-webkit-backdrop-filter:blur(32px) saturate(170%);backdrop-filter:blur(32px) saturate(170%);border:1px solid var(--ds-edge);border-bottom:0;border-radius:var(--ds-r-card) var(--ds-r-card) 0 0;box-shadow:var(--ds-hl),var(--ds-elev3)}
+:root:root .sheet-grab{width:36px;background:var(--ds-label3)}
+:root:root .sheet-h h3{font:700 20px/25px var(--ds-font);letter-spacing:-.4px}
+:root:root .sheet-b{font:400 15px/1.45 var(--ds-font)}
+:root:root .sheet-b h4{font:400 13px/18px var(--ds-font);letter-spacing:0;text-transform:uppercase;color:var(--ds-label2);margin-top:14px}
+:root:root .menu button{min-height:44px;font:400 17px var(--ds-font);letter-spacing:-.4px;border-bottom:1px solid var(--ds-sep)}
+:root:root .menu button[aria-checked=true]{font-weight:400}
+:root:root .menu button[aria-checked=true]::after{color:var(--ds-tint-ink);font-weight:600}
+
+/* Alerte iOS : boîte compacte, boutons côte à côte séparés par des filets */
+:root:root .alert .box{width:min(290px,100%);padding:20px 16px 0;border-radius:var(--ds-r-cell);overflow:hidden;background:var(--ds-mat-thick);-webkit-backdrop-filter:blur(32px) saturate(170%);backdrop-filter:blur(32px) saturate(170%);border:1px solid var(--ds-edge);box-shadow:var(--ds-hl),var(--ds-elev3)}
+:root:root .alert h3{margin:0 0 4px;font:600 17px/22px var(--ds-font);letter-spacing:-.4px}
+:root:root .alert p{margin:0;font:400 13px/18px var(--ds-font);opacity:1}
+:root:root .alert .btns{margin:18px -16px 0;gap:0;border-top:1px solid var(--ds-sep)}
+:root:root .alert .btns .btn{min-height:46px;border-radius:0;background:none;box-shadow:none;font:400 17px var(--ds-font);color:var(--ds-tint-ink);white-space:normal}
+:root:root .alert .btns .btn+.btn{border-inline-start:1px solid var(--ds-sep)}
+:root:root .alert .btns .btn.primary{font-weight:600}
+:root:root .alert .btns .btn.danger{color:var(--ds-destr-ink);font-weight:600}
+
+/* Message bref */
+:root:root .toast{background:var(--ds-mat-thick);-webkit-backdrop-filter:blur(32px) saturate(170%);backdrop-filter:blur(32px) saturate(170%);color:var(--ds-label);border:1px solid var(--ds-edge);font:500 15px var(--ds-font);box-shadow:var(--ds-elev3)}
+
+/* Boutique : solde, booster du jour, thèmes */
+:root:root .coins{min-height:36px;background:var(--ds-mat-thin);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--ds-edge);color:var(--ds-label);font:600 16px var(--ds-font)}
+:root:root .free{border-radius:var(--ds-r-card);background:var(--ds-cell);border:1px solid var(--ds-edge);box-shadow:var(--ds-hl)}
+:root:root .free p{font:500 15px/20px var(--ds-font)}
+:root:root .theme-tile{border:0;border-radius:var(--ds-r-cell);background:var(--ds-cell)}
+:root:root .theme-tile h3{font:600 15px/20px var(--ds-font);letter-spacing:-.2px}
+
+/* Studio (personnalisation) : panneau en verre épais */
+:root:root .dock{background:var(--ds-mat-sheet);border-color:var(--ds-edge);border-radius:var(--ds-r-card) var(--ds-r-card) 0 0;box-shadow:var(--ds-hl),var(--ds-elev3)}
+:root:root .studio-top .ttl{font:600 17px/22px var(--ds-font);letter-spacing:-.4px}
+:root:root .studio-hint{font:400 13px/18px var(--ds-font)}
+:root:root .tgrid button{font:500 11px var(--ds-font)}
+:root:root .tgrid button[aria-pressed=true]{border-color:transparent;background:var(--ds-tint-soft);box-shadow:inset 0 0 0 2px var(--ds-tint-ink)}
+:root:root .fxgrid button{border:0;background:var(--ds-fill3);font:500 14px/1.2 var(--ds-font)}
+:root:root .fxgrid button[aria-pressed=true]{background:var(--ds-tint);color:#fff}
+:root:root .upload{border-color:var(--ds-sep);background:var(--ds-fill3);border-radius:var(--ds-r-cell);font:600 16px var(--ds-font);letter-spacing:-.2px}
