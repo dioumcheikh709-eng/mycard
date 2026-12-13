@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="MyCard design system, guide de style iOS, Nuit bleutée verre givré, tokens, composants HIG, boutons, listes, modales, Dev Mode">
+<title>MyCard design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<style>
+/* ===== Habillage du guide uniquement — les composants et tokens vivent dans styles.css ===== */
+body{display:flex;min-height:100vh}
+nav.side{position:sticky;top:0;align-self:flex-start;height:100vh;width:220px;flex:0 0 220px;background:var(--bg-2);border-right:1px solid var(--separator);padding:22px 14px 40px;overflow:auto}
+nav.side .brand{font:700 26px/1 var(--font-display);letter-spacing:.3px;margin:0 0 4px 8px}
+nav.side .brand b{color:var(--gold)}
+nav.side .brand-sub{font:400 12px var(--font-body);color:var(--label-2);margin:0 0 16px 8px}
+nav.side a{display:block;padding:6px 10px;border-radius:8px;font:400 14px/20px var(--font-body);color:var(--label-2);text-decoration:none}
+nav.side a:hover{background:var(--fill-4);color:var(--label)}
+nav.side a.concept-link{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:11px 12px;font-weight:600;color:var(--on-tint);background:var(--tint);border-radius:var(--r-sm)}
+nav.side a.concept-link:hover{filter:brightness(1.08);color:var(--on-tint);background:var(--tint)}
+nav.side a.icons-link{display:flex;align-items:center;gap:8px}
+nav.side .grp{font:600 11px var(--font-body);letter-spacing:.8px;text-transform:uppercase;color:var(--label-3);margin:18px 0 6px 10px}
+main{flex:1;min-width:0;padding:84px 44px 120px;max-width:1080px}
+.hero-h{font:700 48px/1 var(--font-display);letter-spacing:.3px}
+.hero-h b{color:var(--gold);font-weight:700}
+section{margin-bottom:64px;scroll-margin-top:24px}
+h2.sec{font:700 30px/34px var(--font-display);letter-spacing:.3px;margin-bottom:6px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+h3.sub{font:600 13px var(--font-body);letter-spacing:.6px;text-transform:uppercase;color:var(--label-3);margin:22px 0 10px}
+.sec-desc{color:var(--label-2);font-size:15px;line-height:22px;margin-bottom:20px;max-width:700px}
+.sec-desc code,.lede code{font:12px var(--font-mono);background:var(--fill-3);padding:1px 5px;border-radius:4px;color:var(--label)}
+.stage{background:var(--bg-2);border:1px solid var(--separator);border-radius:var(--r-lg);padding:26px;display:flex;flex-wrap:wrap;gap:24px 28px;align-items:center}
+.stage.col{flex-direction:column;align-items:stretch}
+.stage.flush{padding:20px 0}
+/* fond imagé pour juger le verre (simule des illustrations de cartes derrière) */
+.stage.behind,.modal-stage.behind{background:
+  linear-gradient(115deg,transparent 0 8%,var(--rar-rare) 8% 26%,transparent 26% 32%,var(--rar-epic) 32% 44%,transparent 44% 56%,var(--rar-legendary) 56% 66%,transparent 66% 74%,var(--rar-uncommon) 74% 88%,transparent 88%),var(--placeholder)}
+.cell-demo{display:flex;flex-direction:column;align-items:center;gap:8px}
+.spec{font:11px var(--font-mono);color:var(--label-3);text-align:center}
+.phone{width:375px;max-width:100%;background:var(--bg);border:1px solid var(--separator);border-radius:var(--r-lg);overflow:hidden;position:relative}
+.colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border:1px solid var(--separator);border-radius:var(--r-md);overflow:hidden;background:var(--bg-2)}
+.sw .c{height:58px;border-bottom:1px solid var(--separator)}.sw .m{padding:8px 10px}.sw .n{font:600 12px var(--font-mono)}.sw .v{font:11px var(--font-mono);color:var(--label-3);margin-top:2px;word-break:break-all}
+.typerow{display:flex;align-items:baseline;gap:18px;padding:12px 0;border-bottom:1px solid var(--separator)}
+.typerow .tk{width:150px;flex:0 0 150px;font:11px/16px var(--font-mono);color:var(--label-3)}
+.sprow{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sprow .bar{background:var(--tint);height:12px;border-radius:3px}.sprow .lbl{width:170px;font:12px var(--font-mono);color:var(--label-2)}
+.radii{display:flex;flex-wrap:wrap;gap:16px}
+.radii .r{width:96px;height:72px;background:var(--bg-3);border:1px solid var(--separator);display:flex;align-items:flex-end;padding:8px;font:11px var(--font-mono);color:var(--label-2)}
+.elevs{display:flex;flex-wrap:wrap;gap:24px}
+.elevs .e{width:150px;height:96px;border-radius:var(--r-md);background:var(--bg-2);display:flex;align-items:flex-end;padding:10px;font:11px var(--font-mono);color:var(--label-2)}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;width:100%}
+.mats .mt{height:110px;border-radius:var(--r-md);padding:12px;display:flex;flex-direction:column;justify-content:flex-end}
+.mats .mt b{font:600 15px var(--font-body)} .mats .mt span{font:11px var(--font-mono);color:var(--label-2)}
+.iconGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.iconGrid .it{background:var(--bg-2);border:1px solid var(--separator);border-radius:var(--r-md);padding:14px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.iconGrid .it .nm{font:10px var(--font-mono);color:var(--label-3)}
+.motion-demo{display:flex;gap:20px;flex-wrap:wrap}
+.mdot{width:44px;height:44px;border-radius:var(--r-sm);background:var(--tint)}
+.stage:hover .mdot.f{transform:translateX(120px);transition:transform var(--dur-fast) var(--ease)}
+.stage:hover .mdot.b{transform:translateX(120px);transition:transform var(--dur-base) var(--ease)}
+.stage:hover .mdot.s{transform:translateX(120px);transition:transform var(--dur-slow) var(--ease-spring)}
+.mdot{transition:transform var(--dur-base) var(--ease)}
+.modal-stage{position:relative;width:375px;max-width:100%;height:420px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--separator);display:flex;flex-direction:column;justify-content:flex-end}
+.modal-stage.center{justify-content:center;align-items:center}
+
+/* ===== Contrôles du haut + Dev Mode + inspecteur ===== */
+#topctl{position:fixed;top:14px;right:18px;z-index:50;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;padding:6px;border-radius:14px}
+#themeSel,#langSel{font:500 13px var(--font-body);border:0;border-radius:9px;padding:8px 10px;background:var(--fill-2);color:var(--label);min-height:36px}
+.ds-btn{font:600 13px var(--font-body);background:var(--tint-soft);border:0;color:var(--tint-ink);border-radius:9px;padding:8px 12px;cursor:pointer;min-height:36px}
+#devToggle{font:600 13px var(--font-body);background:var(--fill-2);border:0;border-radius:9px;padding:8px 14px;cursor:pointer;color:var(--label);min-height:36px}
+#devToggle.on{background:var(--tint);color:var(--on-tint)}
+.sec-prompt{font:600 12px var(--font-body);border:0;background:var(--tint-soft);color:var(--tint-ink);border-radius:var(--r-full);padding:5px 11px;cursor:pointer}
+body.dev [data-insp]:hover{outline:2px dashed var(--tint-ink);outline-offset:3px;cursor:pointer}
+.insp-sel{outline:2px solid var(--tint-ink)!important;outline-offset:3px}
+#inspector{position:fixed;top:0;right:0;width:350px;max-width:100vw;height:100vh;background:var(--bg-2);border-left:1px solid var(--separator);box-shadow:var(--elev-3);transform:translateX(100%);transition:transform var(--dur-base) var(--ease);z-index:49;overflow:auto;padding:70px 20px 40px}
+body.inspecting #inspector{transform:translateX(0)}
+body.inspecting main{margin-right:350px}
+#inspector .iclose{position:absolute;top:66px;right:14px;border:0;background:var(--fill-2);width:32px;height:32px;border-radius:50%;color:var(--label-2);cursor:pointer;display:grid;place-items:center}
+#inspector .nm{font:700 26px/30px var(--font-display);padding-right:40px}
+#inspector .file{font:12px var(--font-mono);color:var(--label-3);margin-top:2px}
+#inspector .desc{font-size:14px;color:var(--label-2);line-height:20px;margin-top:10px}
+#inspector h4{font:600 11px var(--font-body);letter-spacing:.6px;text-transform:uppercase;color:var(--label-3);margin:22px 0 8px}
+.prop{padding:8px 0;border-bottom:1px solid var(--separator)}.prop .pn{font:600 13px var(--font-mono)}.prop .pt{font:11px var(--font-mono);color:var(--tint-ink)}.prop .pdef{font:11px var(--font-mono);color:var(--label-3)}.prop .pd{font-size:12px;color:var(--label-2);margin-top:3px}
+.tok{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;cursor:pointer}.tok:hover{background:var(--fill-4)}
+.tok .tsw{width:22px;height:22px;border-radius:6px;border:1px solid var(--separator);flex:0 0 22px}.tok .tn{font:600 12px var(--font-mono)}.tok .tr{font-size:11px;color:var(--label-2)}.tok .tv{margin-left:auto;font:11px var(--font-mono);color:var(--label-3);text-align:right;max-width:120px;word-break:break-all}
+.metric{display:flex;justify-content:space-between;gap:12px;font:12px var(--font-mono);padding:6px 0;border-bottom:1px dashed var(--separator)}.metric .mk{color:var(--label-2)}
+.copyprompt{width:100%;margin-top:18px}
+.copied{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--label);color:var(--bg);font:500 13px var(--font-body);padding:9px 16px;border-radius:10px;opacity:0;transition:opacity var(--dur-fast);z-index:60;pointer-events:none;max-width:90vw;text-align:center}.copied.show{opacity:.96}
+
+/* ===== Largeur téléphone ===== */
+@media (max-width:820px){
+  body{display:block}
+  nav.side{position:static;height:auto;width:auto;border-right:0;border-bottom:1px solid var(--separator);padding:16px max(16px,env(safe-area-inset-left)) 12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  nav.side .brand,nav.side .brand-sub,nav.side .concept-link{flex-basis:100%}
+  nav.side .grp{flex-basis:100%;margin:10px 0 2px 4px}
+  nav.side a{padding:6px 9px;background:var(--fill-4)}
+  #topctl{position:static;justify-content:flex-start;padding:12px max(16px,env(safe-area-inset-left)) 0}
+  main{padding:24px max(16px,env(safe-area-inset-left)) 100px}
+  .hero-h{font-size:40px}
+  .stage{padding:18px}
+  .typerow{flex-direction:column;gap:4px}.typerow .tk{width:auto;flex:none}
+  .sprow .lbl{width:120px}
+  body.inspecting main{margin-right:0}
+  #inspector{width:100vw;padding-top:24px}
+  #inspector .iclose{top:20px}
+}
+</style>
+</head>
+<body>
+
+<!--SPRITE:START (copie de icons.html)-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="8" y="3" width="12" height="16" rx="2.5"/><path d="M5 7v11.5A2.5 2.5 0 0 0 7.5 21H15"/></symbol>
+  <symbol id="i-pack" viewBox="0 0 24 24"><path d="M6.5 3h11a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z"/><path d="M5 7h14M5 17h14"/><path d="M12 9.6l.8 1.6 1.6.8-1.6.8-.8 1.6-.8-1.6-1.6-.8 1.6-.8z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.2 8h13.6l-.9 11.6a1.5 1.5 0 0 1-1.5 1.4H7.6a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.2c.8-3.6 3.6-5.7 7-5.7s6.2 2.1 7 5.7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L20 20"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.5L7.5 12l7.5 7.5"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="i-chevron-updown" viewBox="0 0 24 24"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.8 4.8L19.5 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M8.5 9.5H7A1.5 1.5 0 0 0 5.5 11v8A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17 9.5h-1.5"/><path d="M12 3.5v11M8.5 7L12 3.5 15.5 7"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15M15.5 4.5L19 8l-3.5 3.5"/><path d="M20 16H5M8.5 12.5L5 16l3.5 3.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.4 5 5.4.7-4 3.8 1 5.4L12 16.1l-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M10.5 4l1.6 4.9L17 10.5l-4.9 1.6-1.6 4.9-1.6-4.9L4 10.5l4.9-1.6z"/><path d="M18 3v4M16 5h4M18 16v4M16 18h4"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 8.5l4 3.5 4-6.5 4 6.5 4-3.5-1.4 9.5H5.4z"/><path d="M6 20.5h12"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7.5 19.5V4.5M4 8l3.5-3.5L11 8"/><path d="M16.5 4.5v15M13 16l3.5 3.5L20 16"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M15.5 5.5l3 3L9 18l-4 1 1-4z"/><path d="M13.5 7.5l3 3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15"/><path d="M9.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v1.5"/><path d="M6.5 6.5l.8 12.6a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12.6"/><path d="M10 10.5v6M14 10.5v6"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 8h3l1.6-2.5h5.8L16.5 8h3A1.5 1.5 0 0 1 21 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-9A1.5 1.5 0 0 1 4.5 8z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="M3.5 16.5l4.5-4 3.5 3 3.5-3.5 5.5 5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7l7.5 6 7.5-6"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M12 4.5c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.5C4.5 14.7 3.5 13.2 3.5 11.5c0-3.9 3.8-7 8.5-7z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="12" rx="2.2"/><path d="M15.5 8.5V6A2 2 0 0 0 13.5 4h-7A2 2 0 0 0 4.5 6v8.5a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.8h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.4 4.6L3.2 17.2A1.8 1.8 0 0 0 4.8 20h14.4a1.8 1.8 0 0 0 1.6-2.8L13.6 4.6a1.8 1.8 0 0 0-3.2 0z"/><path d="M12 9.5v4.5"/><path d="M12 17h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6h2.1a4 4 0 0 0 4-4C20.5 6.6 16.7 3.5 12 3.5z"/><path d="M7.5 12h.01M9.5 8h.01M14.5 8h.01" stroke-width="2.4"/></symbol>
+</svg>
+<!--SPRITE:END-->
+
+<div id="topctl">
+  <button class="ds-btn" onclick="copyFullSystem()" title="Copier un prompt pour installer ou mettre à jour tout le design system">Installer le design system</button>
+  <select id="themeSel" title="Thème d'aperçu" aria-label="Thème"><option value="">Nuit</option><option value="jour">Jour</option></select>
+  <select id="langSel" title="Langage cible des prompts" aria-label="Langage cible"></select>
+  <button id="devToggle" onclick="toggleDev()">Dev Mode</button>
+</div>
+<aside id="inspector" aria-label="Inspecteur"><button class="iclose" onclick="closeInspector()" aria-label="Fermer"><svg class="ico ico--sm"><use href="#i-close"/></svg></button><div id="inspectorBody"></div></aside>
+<div class="copied" id="copied" role="status">Copié</div>
+
+<nav class="side">
+  <div class="brand">MyCard<b>+</b> DS</div>
+  <div class="brand-sub">Nuit bleutée, verre givré · iOS</div>
+  <a class="concept-link" href="concept.html"><svg class="ico ico--sm"><use href="#i-cards"/></svg> Aperçu du concept</a>
+  <a class="icons-link" href="icons.html"><svg class="ico ico--sm"><use href="#i-grid"/></svg> Planche d'icônes</a>
+  <div class="grp">Fondations</div>
+  <a href="#colors">Couleurs</a><a href="#materials">Matières</a><a href="#type">Typographie</a><a href="#spacing">Espacements</a><a href="#radii">Rayons</a><a href="#elevation">Élévation &amp; mouvement</a><a href="#icons">Icônes</a>
+  <div class="grp">Barres</div>
+  <a href="#navbar">Barre de navigation</a><a href="#tabbar">Barre d'onglets</a><a href="#toolbar">Barre d'outils</a><a href="#searchbar">Barre de recherche</a>
+  <div class="grp">Contenu</div>
+  <a href="#lists">Listes</a><a href="#sectionhdr">En-tête &amp; pied</a><a href="#card">Carte</a><a href="#disclosure">Groupe dépliable</a>
+  <div class="grp">Contrôles</div>
+  <a href="#buttons">Boutons</a><a href="#menus">Menus</a><a href="#segmented">Contrôle segmenté</a><a href="#slider">Curseur</a><a href="#stepper">Stepper</a><a href="#toggle">Interrupteur</a><a href="#pickers">Sélecteurs</a><a href="#textfield">Champ de texte</a><a href="#texteditor">Éditeur de texte</a><a href="#progress">Progression</a><a href="#pagecontrol">Contrôle de page</a>
+  <div class="grp">Modalités</div>
+  <a href="#sheet">Feuille</a><a href="#actionsheet">Feuille d'actions</a><a href="#alert">Alerte</a><a href="#popover">Popover</a><a href="#contextmenu">Menu contextuel</a><a href="#activity">Vue d'activité</a>
+  <div class="grp">Statut</div>
+  <a href="#badge">Badge</a>
+  <div class="grp">Extensions MyCard</div>
+  <a href="#rarity">Rareté</a><a href="#coins">Card Coins</a><a href="#collcard">Tuile de carte</a>
+</nav>
+
+<main>
+  <header style="margin-bottom:48px">
+    <div class="hero-h">MyCard <b>design system</b></div>
+    <p class="sec-desc" style="margin-top:12px">Un fond bleu-noir uni, du verre givré épais et un seul bleu pour toutes les actions. Les illustrations de cartes apportent la couleur ; l'interface reste discrète autour. Source unique : <code>styles.css</code>. Activez <b>Dev Mode</b> puis touchez un composant pour voir ses propriétés et ses tokens ; <b>Copier comme prompt</b> le fait implémenter dans le langage choisi.</p>
+  </header>
+
+  <!-- ================= FONDATIONS ================= -->
+  <section id="colors"><h2 class="sec">Couleurs</h2>
+    <p class="sec-desc">Rôles sémantiques façon iOS. Chaque remplissage a sa couleur de texte associée (<code>--on-*</code>) et chaque paire est vérifiée par calcul : texte courant ≥ 4,5:1. Les valeurs s'affichent en direct pour le thème actif.</p>
+    <h3 class="sub">Fonds &amp; libellés</h3><div class="colors" data-sw="--bg --bg-2 --bg-3 --grouped-cell --label --label-2 --label-3 --label-4"></div>
+    <h3 class="sub">Séparateurs &amp; remplissages</h3><div class="colors" data-sw="--separator --separator-opaque --fill-1 --fill-2 --fill-3 --fill-4"></div>
+    <h3 class="sub">Teinte &amp; destructif</h3><div class="colors" data-sw="--tint --on-tint --tint-ink --tint-soft --destructive --on-destructive --destructive-ink --destructive-soft"></div>
+    <h3 class="sub">Couleurs système</h3><div class="colors" data-sw="--sys-red --sys-orange --sys-yellow --sys-green --sys-mint --sys-teal --sys-cyan --sys-blue --sys-indigo --sys-purple --sys-pink --sys-brown --sys-gray"></div>
+    <h3 class="sub">MyCard : premium &amp; raretés</h3><div class="colors" data-sw="--gold --on-gold --rar-common --rar-uncommon --rar-rare --rar-epic --rar-legendary --placeholder"></div>
+  </section>
+
+  <section id="materials"><h2 class="sec">Matières</h2>
+    <p class="sec-desc">Le verre givré est la signature : fond translucide bleuté + flou + liseré clair en haut. Plus la matière est épaisse, plus le contenu derrière s'efface. <code>chrome</code> sert aux barres de navigation et d'onglets.</p>
+    <div class="stage behind"><div class="mats">
+      <div class="mt mat mat-ultrathin"><b>Ultra-fine</b><span>--mat-ultrathin · 12px</span></div>
+      <div class="mt mat mat-thin"><b>Fine</b><span>--mat-thin · 18px</span></div>
+      <div class="mt mat mat-regular"><b>Normale</b><span>--mat-regular · 24px</span></div>
+      <div class="mt mat mat-thick"><b>Épaisse</b><span>--mat-thick · 32px</span></div>
+      <div class="mt mat mat-chrome"><b>Chrome</b><span>--mat-chrome · 40px</span></div>
+    </div></div>
+  </section>
+
+  <section id="type"><h2 class="sec">Typographie</h2>
+    <p class="sec-desc">Échelle de styles de texte iOS. <b>Inter</b> pour toute la lecture ; <b>Barlow Condensed</b> uniquement pour le grand titre et le titre 1, là où MyCard a besoin de caractère.</p>
+    <div id="typeList"></div>
+  </section>
+
+  <section id="spacing"><h2 class="sec">Espacements</h2>
+    <p class="sec-desc">Grille de 8 points avec demi-pas de 4. Trois rôles : <code>--gap-related</code> (8) dans un groupe, <code>--gap-section</code> (24) entre sections, <code>--gap-major</code> (40) entre blocs. Marge latérale 16, cible tactile minimale 44, zones sûres via <code>env(safe-area-inset-*)</code>.</p>
+    <div id="spacingList"></div>
+  </section>
+
+  <section id="radii"><h2 class="sec">Rayons</h2>
+    <p class="sec-desc">Coins continus et généreux : 14 pour les cellules et tuiles, 22 pour les cartes et feuilles, pilule pour les boutons.</p>
+    <div class="radii" id="radiiList"></div>
+  </section>
+
+  <section id="elevation"><h2 class="sec">Élévation &amp; mouvement</h2>
+    <p class="sec-desc">La profondeur vient surtout du verre ; les ombres restent sombres avec un léger halo bleuté aux niveaux 2 et 3. Mouvements courts et nets ; le ressort est réservé aux retours tactiles (interrupteur, apparition).</p>
+    <div class="elevs" style="margin-bottom:24px"><div class="e" style="box-shadow:var(--elev-0);border:1px solid var(--separator)">--elev-0</div><div class="e" style="box-shadow:var(--elev-1)">--elev-1</div><div class="e" style="box-shadow:var(--elev-2)">--elev-2</div><div class="e" style="box-shadow:var(--elev-3)">--elev-3</div></div>
+    <div class="stage col"><div class="spec" style="text-align:left">Survolez : --dur-fast 150 ms · --dur-base 250 ms · --dur-slow 400 ms + --ease-spring</div>
+      <div class="motion-demo" style="flex-direction:column"><div class="mdot f"></div><div class="mdot b"></div><div class="mdot s"></div></div></div>
+  </section>
+
+  <section id="icons"><h2 class="sec">Icônes</h2>
+    <p class="sec-desc">Sprite SVG intégré, trait 1,6 aux bouts arrondis, piloté par <code>--icon-stroke</code> et <code>currentColor</code>. Dessin original dans l'esprit des jeux ouverts (Lucide/Feather) ; jamais d'emoji ni de SF Symbols. <a class="c-tint" href="icons.html">Ouvrir la planche</a>.</p>
+    <div class="iconGrid" id="iconGrid"></div>
+  </section>
+
+  <!-- ================= BARRES ================= -->
+  <section id="navbar"><h2 class="sec">Barre de navigation</h2>
+    <p class="sec-desc">Titre centré (inline) pour les écrans de détail, grand titre pour les écrans racine. Fond chrome translucide quand le contenu défile dessous.</p>
+    <div class="stage col">
+      <div class="phone" data-insp="navbar"><div class="navbar mat-chrome"><button class="nb-btn"><svg class="ico"><use href="#i-back"/></svg>Collection</button><div class="nb-title">Gardien des marées</div><div class="nb-right"><button class="nb-btn" aria-label="Partager"><svg class="ico"><use href="#i-share"/></svg></button></div></div></div>
+      <div class="spec" style="text-align:left">inline · retour + titre + action</div>
+      <div class="phone" data-insp="navbar"><div class="navbar navbar-large" style="flex-direction:column;align-items:stretch;padding:0"><div class="navbar" style="width:100%"><button class="nb-btn">Modifier</button><div class="nb-right"><button class="nb-btn strong">OK</button></div></div><div class="nb-large">Collection</div></div></div>
+      <div class="spec" style="text-align:left">grand titre · écran racine</div>
+    </div></section>
+
+  <section id="tabbar"><h2 class="sec">Barre d'onglets</h2>
+    <p class="sec-desc">Quatre destinations au plus, icône + libellé. L'onglet actif prend la teinte et un trait plus épais ; un badge signale un booster disponible.</p>
+    <div class="stage behind"><div class="phone" style="background:transparent;border:0" data-insp="tabbar"><div class="tabbar mat-chrome" style="border-radius:0">
+      <button class="tab-item on"><svg class="ico"><use href="#i-cards"/></svg>Collection</button>
+      <button class="tab-item"><span class="badge-host"><svg class="ico"><use href="#i-pack"/></svg><span class="badge">3</span></span>Boosters</button>
+      <button class="tab-item"><svg class="ico"><use href="#i-bag"/></svg>Boutique</button>
+      <button class="tab-item"><svg class="ico"><use href="#i-person"/></svg>Profil</button>
+    </div></div></div></section>
+
+  <section id="toolbar"><h2 class="sec">Barre d'outils</h2>
+    <p class="sec-desc">Actions de l'écran courant, en bas, pour une sélection ou un mode édition.</p>
+    <div class="stage"><div class="phone" data-insp="toolbar"><div class="toolbar mat-chrome"><button class="nb-btn" aria-label="Partager"><svg class="ico"><use href="#i-share"/></svg></button><span class="tb-mid">3 cartes sélectionnées</span><button class="nb-btn" aria-label="Supprimer" style="color:var(--destructive-ink)"><svg class="ico"><use href="#i-trash"/></svg></button></div></div></div></section>
+
+  <section id="searchbar"><h2 class="sec">Barre de recherche</h2>
+    <p class="sec-desc">Champ arrondi sur remplissage tertiaire. « Annuler » apparaît pendant la saisie.</p>
+    <div class="stage col">
+      <div class="searchbar" data-insp="searchbar" style="max-width:375px"><div class="sb-field"><svg class="ico ico--sm"><use href="#i-search"/></svg><input placeholder="Rechercher une carte"></div></div>
+      <div class="searchbar" data-insp="searchbar" style="max-width:375px"><div class="sb-field" style="box-shadow:inset 0 0 0 1.5px var(--tint-ink)"><svg class="ico ico--sm"><use href="#i-search"/></svg><input value="renard"></div><button class="sb-cancel">Annuler</button></div>
+      <div class="spec" style="text-align:left">repos · en saisie</div>
+    </div></section>
+
+  <!-- ================= CONTENU ================= -->
+  <section id="lists"><h2 class="sec">Listes</h2>
+    <p class="sec-desc">Trois styles HIG : <b>plain</b> (bord à bord), <b>grouped</b> (bandes pleine largeur) et <b>inset-grouped</b> (blocs arrondis, le style par défaut des réglages). Séparateurs alignés sur le texte.</p>
+    <div class="stage" style="align-items:flex-start">
+      <div class="cell-demo"><div class="phone" style="width:300px" data-insp="lists"><ul class="list list-plain">
+        <li class="cell tap"><div class="cell-main"><div class="cell-title">Renard d'ombre</div><div class="cell-sub">Série Forêt · n° 12</div></div><svg class="ico cell-chev"><use href="#i-chevron-right"/></svg></li>
+        <li class="cell tap"><div class="cell-main"><div class="cell-title">Gardien des marées</div><div class="cell-sub">Série Océan · n° 4</div></div><svg class="ico cell-chev"><use href="#i-chevron-right"/></svg></li>
+        <li class="cell tap"><div class="cell-main"><div class="cell-title">Lanterne d'automne</div><div class="cell-sub">Série Forêt · n° 31</div></div><svg class="ico cell-chev"><use href="#i-chevron-right"/></svg></li>
+      </ul></div><div class="spec">plain</div></div>
+      <div class="cell-demo"><div class="phone" style="width:300px;padding:16px 0" data-insp="lists"><ul class="list list-grouped">
+        <li class="cell"><div class="cell-main cell-title">Boosters par jour</div><span class="cell-detail">3</span></li>
+        <li class="cell"><div class="cell-main cell-title">Effet holo</div><span class="cell-detail">Argent</span></li>
+      </ul></div><div class="spec">grouped</div></div>
+      <div class="cell-demo"><div class="phone" style="width:300px;padding:16px 0" data-insp="lists"><ul class="list list-inset">
+        <li class="cell has-icon tap"><span class="cell-icon" style="background:var(--sys-indigo)"><svg class="ico"><use href="#i-palette"/></svg></span><div class="cell-main cell-title">Thème</div><span class="cell-detail">Nuit</span><svg class="ico cell-chev"><use href="#i-chevron-right"/></svg></li>
+        <li class="cell has-icon"><span class="cell-icon" style="background:var(--sys-red)"><svg class="ico"><use href="#i-bell"/></svg></span><div class="cell-main cell-title">Notifications</div><label class="toggle"><input type="checkbox" checked aria-label="Notifications"><span class="track"></span></label></li>
+        <li class="cell has-icon tap"><span class="cell-icon" style="background:var(--gold);color:var(--on-gold)"><svg class="ico"><use href="#i-crown"/></svg></span><div class="cell-main cell-title">MyCard+</div><svg class="ico cell-chev"><use href="#i-chevron-right"/></svg></li>
+      </ul></div><div class="spec">inset-grouped · icônes</div></div>
+    </div></section>
+
+  <section id="sectionhdr"><h2 class="sec">En-tête &amp; pied de section</h2>
+    <p class="sec-desc">En-tête en petites capitales (ou version « prominent » en titre 2), pied en note explicative.</p>
+    <div class="stage flush"><div class="phone" style="padding-bottom:20px" data-insp="sectionhdr">
+      <div class="section-header">Compte</div>
+      <ul class="list list-inset"><li class="cell"><div class="cell-main cell-title">Pseudo</div><span class="cell-detail">nora_k</span></li></ul>
+      <div class="section-footer">Le pseudo est visible par les joueurs avec qui vous échangez.</div>
+      <div class="section-header prominent">Récemment obtenues</div>
+    </div></div></section>
+
+  <section id="card"><h2 class="sec">Carte</h2>
+    <p class="sec-desc">Conteneur de regroupement. Pleine (<code>--bg-2</code>) ou en verre (<code>.glass</code>) quand elle flotte au-dessus d'une illustration.</p>
+    <div class="stage behind">
+      <div class="card" style="width:260px" data-insp="card"><div class="t-headline">Booster du jour</div><div class="t-subhead c-2" style="margin-top:4px">2 boosters gratuits restants aujourd'hui.</div><button class="btn btn-filled btn-sm" style="margin-top:14px">Ouvrir</button></div>
+      <div class="card glass" style="width:260px" data-insp="card"><div class="t-headline">Série Océan</div><div class="t-subhead c-2" style="margin-top:4px">14 cartes sur 24 obtenues.</div><div class="progress" style="--p:58%;margin-top:14px"><i></i></div></div>
+    </div></section>
+
+  <section id="disclosure"><h2 class="sec">Groupe dépliable</h2>
+    <p class="sec-desc">Masque un contenu secondaire derrière un titre ; le chevron pivote à l'ouverture.</p>
+    <div class="stage col" style="max-width:420px">
+      <details class="disclosure" open data-insp="disclosure"><summary>Comment obtenir une carte légendaire ?<svg class="ico ico--sm"><use href="#i-chevron-right"/></svg></summary><div class="dc-body">Chaque booster contient 5 cartes. Une carte légendaire peut apparaître dans n'importe quel booster.</div></details>
+      <details class="disclosure" data-insp="disclosure"><summary>Résilier MyCard+<svg class="ico ico--sm"><use href="#i-chevron-right"/></svg></summary><div class="dc-body">La résiliation prend effet à la fin de la période en cours.</div></details>
+    </div></section>
+
+  <!-- ================= CONTRÔLES ================= -->
+  <section id="buttons"><h2 class="sec">Boutons</h2>
+    <p class="sec-desc">Les six styles HIG, du plus discret au plus affirmé. Un seul bouton <b>filled</b> par écran : c'est l'action principale. La version destructive reprend les mêmes styles en rouge.</p>
+    <div class="stage">
+      <div class="cell-demo"><button class="btn btn-plain" data-insp="buttons">Plain</button><div class="spec">plain</div></div>
+      <div class="cell-demo"><button class="btn btn-gray" data-insp="buttons">Gray</button><div class="spec">gray</div></div>
+      <div class="cell-demo"><button class="btn btn-tinted" data-insp="buttons">Tinted</button><div class="spec">tinted</div></div>
+      <div class="cell-demo"><button class="btn btn-bordered" data-insp="buttons">Bordered</button><div class="spec">bordered</div></div>
+      <div class="cell-demo"><button class="btn btn-prominent" data-insp="buttons">Prominent</button><div class="spec">bordered-prominent</div></div>
+      <div class="cell-demo"><button class="btn btn-filled" data-insp="buttons">Filled</button><div class="spec">filled</div></div>
+    </div>
+    <h3 class="sub">Destructif · tailles · états</h3>
+    <div class="stage">
+      <div class="cell-demo"><button class="btn btn-destructive btn-plain" data-insp="buttons">Supprimer</button><div class="spec">destructive plain</div></div>
+      <div class="cell-demo"><button class="btn btn-destructive btn-tinted" data-insp="buttons">Retirer</button><div class="spec">destructive tinted</div></div>
+      <div class="cell-demo"><button class="btn btn-destructive btn-filled" data-insp="buttons">Supprimer la carte</button><div class="spec">destructive filled</div></div>
+      <div class="cell-demo"><button class="btn btn-filled btn-sm" data-insp="buttons">Petit</button><div class="spec">sm · 32</div></div>
+      <div class="cell-demo"><button class="btn btn-filled btn-lg" data-insp="buttons"><svg class="ico"><use href="#i-pack"/></svg>Ouvrir un booster</button><div class="spec">lg · 52 · icône</div></div>
+      <div class="cell-demo"><button class="btn btn-filled" disabled data-insp="buttons">Indisponible</button><div class="spec">désactivé</div></div>
+      <div class="cell-demo"><button class="btn btn-gray btn-icon" aria-label="Favori" data-insp="buttons"><svg class="ico"><use href="#i-heart"/></svg></button><div class="spec">icône seule · 44</div></div>
+      <div class="cell-demo"><button class="btn btn-gold" data-insp="buttons"><svg class="ico"><use href="#i-crown"/></svg>Rejoindre MyCard+</button><div class="spec">premium (extension)</div></div>
+    </div></section>
+
+  <section id="menus"><h2 class="sec">Menus</h2>
+    <p class="sec-desc"><b>Pull-down</b> : liste d'actions ouverte depuis un bouton. <b>Pop-up</b> : choix d'une valeur ; le bouton affiche la valeur courante et une coche marque l'option active.</p>
+    <div class="stage behind" style="align-items:flex-start">
+      <div class="cell-demo"><div class="menu mat mat-thick" data-insp="menus">
+        <div class="menu-item">Partager<svg class="ico ico--sm"><use href="#i-share"/></svg></div>
+        <div class="menu-item">Échanger<svg class="ico ico--sm"><use href="#i-swap"/></svg></div>
+        <div class="menu-item">Ajouter aux favoris<svg class="ico ico--sm"><use href="#i-heart"/></svg></div>
+        <div class="menu-sep"></div>
+        <div class="menu-item destructive">Supprimer<svg class="ico ico--sm"><use href="#i-trash"/></svg></div>
+      </div><div class="spec" style="color:#fff">pull-down</div></div>
+      <div class="cell-demo"><div class="card" style="padding:4px 12px" data-insp="menus"><button class="popup-btn">Trier : Rareté<svg class="ico"><use href="#i-chevron-updown"/></svg></button></div>
+        <div class="menu mat mat-thick" data-insp="menus" style="min-width:220px">
+          <div class="menu-item"><svg class="ico ico--sm mi-check" style="visibility:hidden"><use href="#i-check"/></svg>Date d'obtention</div>
+          <div class="menu-item"><svg class="ico ico--sm mi-check"><use href="#i-check"/></svg>Rareté</div>
+          <div class="menu-item"><svg class="ico ico--sm mi-check" style="visibility:hidden"><use href="#i-check"/></svg>Nom</div>
+        </div><div class="spec" style="color:#fff">pop-up</div></div>
+    </div></section>
+
+  <section id="segmented"><h2 class="sec">Contrôle segmenté</h2>
+    <p class="sec-desc">Deux à cinq vues d'un même contenu. Le segment actif est une pastille surélevée.</p>
+    <div class="stage col" style="max-width:420px">
+      <div class="seg" data-insp="segmented" role="tablist"><button class="on">Toutes</button><button>Favoris</button><button>Doublons</button></div>
+      <div class="seg" data-insp="segmented" style="max-width:200px"><button><svg class="ico ico--sm"><use href="#i-grid"/></svg></button><button class="on"><svg class="ico ico--sm"><use href="#i-list"/></svg></button></div>
+    </div></section>
+
+  <section id="slider"><h2 class="sec">Curseur</h2>
+    <p class="sec-desc">Valeur continue ; la partie remplie prend la teinte, le pouce reste blanc.</p>
+    <div class="stage col" style="max-width:420px" data-insp="slider">
+      <div style="display:flex;align-items:center;gap:12px"><svg class="ico ico--sm c-3"><use href="#i-sparkles"/></svg><input type="range" class="slider" value="62" min="0" max="100" aria-label="Intensité holo"><svg class="ico c-3"><use href="#i-sparkles"/></svg></div>
+      <div class="spec" style="text-align:left">Intensité de l'effet holo</div>
+    </div></section>
+
+  <section id="stepper"><h2 class="sec">Stepper</h2>
+    <p class="sec-desc">Incrément discret ; le bouton se désactive à la limite.</p>
+    <div class="stage" data-insp="stepper"><ul class="list list-inset" style="margin:0;width:340px"><li class="cell"><div class="cell-main cell-title">Exemplaires à échanger</div><span class="cell-detail" style="margin-right:4px">1</span><div class="stepper"><button disabled aria-label="Moins"><svg class="ico ico--sm"><use href="#i-minus"/></svg></button><button aria-label="Plus"><svg class="ico ico--sm"><use href="#i-plus"/></svg></button></div></li></ul></div></section>
+
+  <section id="toggle"><h2 class="sec">Interrupteur</h2>
+    <p class="sec-desc">Vert système quand il est activé (convention iOS) ; variante teintée pour les réglages de marque.</p>
+    <div class="stage" data-insp="toggle">
+      <div class="cell-demo"><label class="toggle"><input type="checkbox" checked aria-label="Activé"><span class="track"></span></label><div class="spec">activé</div></div>
+      <div class="cell-demo"><label class="toggle"><input type="checkbox" aria-label="Désactivé"><span class="track"></span></label><div class="spec">désactivé</div></div>
+      <div class="cell-demo"><label class="toggle tint"><input type="checkbox" checked aria-label="Teinté"><span class="track"></span></label><div class="spec">teinté</div></div>
+      <div class="cell-demo"><label class="toggle"><input type="checkbox" checked disabled aria-label="Indisponible"><span class="track"></span></label><div class="spec">indisponible</div></div>
+    </div></section>
+
+  <section id="pickers"><h2 class="sec">Sélecteurs</h2>
+    <p class="sec-desc">Roue (valeurs courtes), heure et date en calendrier compact.</p>
+    <div class="stage" style="align-items:flex-start">
+      <div class="cell-demo"><div class="card" style="width:220px;padding:8px" data-insp="pickers"><div class="wheel"><div class="wheel-col"><span>Commune</span><span>Peu commune</span><span class="sel">Rare</span><span>Épique</span><span>Légendaire</span></div></div></div><div class="spec">roue</div></div>
+      <div class="cell-demo"><div class="card" style="width:220px;padding:8px" data-insp="pickers"><div class="wheel"><div class="wheel-col"><span>07</span><span>08</span><span class="sel">09</span><span>10</span><span>11</span></div><div class="wheel-col"><span>28</span><span>29</span><span class="sel">30</span><span>31</span><span>32</span></div></div></div><div class="spec">heure · rappel du booster</div></div>
+      <div class="cell-demo"><div class="datepick" data-insp="pickers">
+        <div class="dp-head"><span class="dp-month">Décembre 2026<svg class="ico"><use href="#i-chevron-right"/></svg></span><span class="dp-nav"><svg class="ico"><use href="#i-back"/></svg><svg class="ico"><use href="#i-chevron-right"/></svg></span></div>
+        <div class="dp-grid" id="dpGrid"></div></div><div class="spec">date</div></div>
+    </div></section>
+
+  <section id="textfield"><h2 class="sec">Champ de texte</h2>
+    <p class="sec-desc">Remplissage tertiaire, anneau teinté au focus, message d'aide ou d'erreur dessous.</p>
+    <div class="stage" style="align-items:flex-start">
+      <div class="textfield" style="width:280px" data-insp="textfield"><label for="tf1">Nom de la carte</label><div class="tf-box"><input id="tf1" placeholder="Ex. Renard d'ombre"></div><div class="tf-help">30 caractères maximum.</div></div>
+      <div class="textfield focus" style="width:280px" data-insp="textfield"><label for="tf2">Pseudo</label><div class="tf-box"><input id="tf2" value="nora_k"><svg class="ico ico--sm c-3"><use href="#i-close"/></svg></div><div class="tf-help">Au focus.</div></div>
+      <div class="textfield error" style="width:280px" data-insp="textfield"><label for="tf3">Code d'échange</label><div class="tf-box"><input id="tf3" value="MC-48"></div><div class="tf-help">Ce code est incomplet.</div></div>
+      <div class="textfield disabled" style="width:280px" data-insp="textfield"><label for="tf4">E-mail</label><div class="tf-box"><input id="tf4" value="compte lié" disabled></div></div>
+    </div></section>
+
+  <section id="texteditor"><h2 class="sec">Éditeur de texte</h2>
+    <p class="sec-desc">Saisie multiligne avec compteur.</p>
+    <div class="stage col" style="max-width:420px" data-insp="texteditor"><textarea class="texteditor" placeholder="Décrivez votre carte…">Gardienne des côtes, elle allume les phares quand la brume monte.</textarea><div class="te-count">63 / 140</div></div></section>
+
+  <section id="progress"><h2 class="sec">Progression</h2>
+    <p class="sec-desc">Barre déterminée (progression d'une série) et indicateur d'activité (chargement).</p>
+    <div class="stage col" style="max-width:420px">
+      <div data-insp="progress"><div class="t-footnote c-2" style="margin-bottom:8px;display:flex;justify-content:space-between"><span>Série Océan</span><span>14 / 24</span></div><div class="progress" style="--p:58%"><i></i></div></div>
+      <div data-insp="progress"><div class="t-footnote c-2" style="margin-bottom:8px">Boosters MyCard+ du jour</div><div class="progress gold" style="--p:33%"><i></i></div></div>
+      <div style="display:flex;align-items:center;gap:16px" data-insp="progress"><span class="spinner"></span><span class="spinner lg"></span><span class="t-subhead c-2">Synchronisation…</span></div>
+    </div></section>
+
+  <section id="pagecontrol"><h2 class="sec">Contrôle de page</h2>
+    <p class="sec-desc">Points indiquant la carte courante d'un carrousel, posés sur une pastille de verre fine au-dessus d'une image.</p>
+    <div class="stage behind" data-insp="pagecontrol"><div class="pagecontrol mat-thin"><i></i><i class="on"></i><i></i><i></i><i></i></div><div class="pagecontrol"><i class="on"></i><i></i><i></i></div></div></section>
+
+  <!-- ================= MODALITÉS ================= -->
+  <section id="sheet"><h2 class="sec">Feuille</h2>
+    <p class="sec-desc">Tâche ciblée qui garde le contexte visible. Poignée, en-tête Annuler / action, matière épaisse.</p>
+    <div class="stage"><div class="modal-stage behind" data-insp="sheet"><div class="scrim"></div>
+      <div class="sheet mat-thick" style="position:relative">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-head"><button class="nb-btn">Annuler</button><span class="sh-title">Proposer un échange</span><button class="nb-btn strong">Envoyer</button></div>
+        <div style="padding:0 16px 8px" class="textfield"><label for="sh1">Message</label><div class="tf-box"><input id="sh1" placeholder="Facultatif"></div></div>
+        <ul class="list list-inset" style="margin-top:12px"><li class="cell"><div class="cell-main cell-title">Carte proposée</div><span class="cell-detail">Renard d'ombre</span></li></ul>
+      </div></div></div></section>
+
+  <section id="actionsheet"><h2 class="sec">Feuille d'actions</h2>
+    <p class="sec-desc">Choix liés à une action en cours ; « Annuler » est toujours séparé, en bas.</p>
+    <div class="stage"><div class="modal-stage behind" data-insp="actionsheet"><div class="scrim"></div>
+      <div class="actionsheet" style="position:relative;padding-bottom:16px">
+        <div class="as-group mat mat-thick"><div class="as-title">Que faire de ce doublon ?</div><button class="as-btn">Proposer un échange</button><button class="as-btn">Garder</button><button class="as-btn destructive">Recycler en Card Coins</button></div>
+        <div class="as-group"><button class="as-btn cancel">Annuler</button></div>
+      </div></div></div></section>
+
+  <section id="alert"><h2 class="sec">Alerte</h2>
+    <p class="sec-desc">Information critique ou confirmation. Deux boutons maximum côte à côte ; l'action sûre en gras.</p>
+    <div class="stage"><div class="modal-stage center behind" data-insp="alert"><div class="scrim"></div>
+      <div class="alert mat mat-thick" style="position:relative"><div class="alert-body"><div class="alert-title">Supprimer cette carte ?</div><div class="alert-msg">Elle sera retirée de votre collection. Cette action est définitive.</div></div><div class="alert-actions"><button class="strong">Annuler</button><button class="destructive">Supprimer</button></div></div>
+    </div></div></section>
+
+  <section id="popover"><h2 class="sec">Popover</h2>
+    <p class="sec-desc">Contenu court ancré à un élément (surtout sur iPad) ; une flèche pointe vers la source.</p>
+    <div class="stage behind" style="padding-top:40px"><div class="popover mat-thick" style="--arrow-x:30px" data-insp="popover"><div class="t-headline">Effet Or</div><div class="t-subhead c-2" style="margin-top:4px">Réservé aux membres MyCard+. L'effet Argent reste gratuit.</div><button class="btn btn-tinted btn-sm" style="margin-top:12px">En savoir plus</button></div></div></section>
+
+  <section id="contextmenu"><h2 class="sec">Menu contextuel</h2>
+    <p class="sec-desc">Appui long sur une carte : l'élément se détache en aperçu, le menu apparaît dessous.</p>
+    <div class="stage behind" data-insp="contextmenu"><div class="contextmenu">
+      <div class="cm-preview" style="width:150px"><div class="cc-art"><span class="ph-label">Illustration de carte</span></div></div>
+      <div class="menu mat mat-thick" style="min-width:230px"><div class="menu-item">Voir les détails<svg class="ico ico--sm"><use href="#i-info"/></svg></div><div class="menu-item">Partager<svg class="ico ico--sm"><use href="#i-share"/></svg></div><div class="menu-item destructive">Supprimer<svg class="ico ico--sm"><use href="#i-trash"/></svg></div></div>
+    </div></div></section>
+
+  <section id="activity"><h2 class="sec">Vue d'activité</h2>
+    <p class="sec-desc">Feuille de partage : destinataires en haut, actions en liste dessous.</p>
+    <div class="stage"><div class="modal-stage behind" data-insp="activity"><div class="scrim"></div>
+      <div class="sheet mat-thick activity" style="position:relative">
+        <div class="sheet-grabber"></div>
+        <div class="av-targets">
+          <div class="av-target"><span class="av-ic round" style="background:var(--sys-green);color:#fff"><svg class="ico"><use href="#i-message"/></svg></span>Messages</div>
+          <div class="av-target"><span class="av-ic round" style="background:var(--sys-blue);color:#fff"><svg class="ico"><use href="#i-mail"/></svg></span>Mail</div>
+          <div class="av-target"><span class="av-ic round"><svg class="ico"><use href="#i-link"/></svg></span>Copier le lien</div>
+          <div class="av-target"><span class="av-ic round"><svg class="ico"><use href="#i-more"/></svg></span>Plus</div>
+        </div>
+        <ul class="list list-inset"><li class="cell tap"><div class="cell-main cell-title">Enregistrer l'image</div><svg class="ico"><use href="#i-download"/></svg></li><li class="cell tap"><div class="cell-main cell-title">Copier</div><svg class="ico"><use href="#i-copy"/></svg></li></ul>
+      </div></div></div></section>
+
+  <!-- ================= STATUT ================= -->
+  <section id="badge"><h2 class="sec">Badge</h2>
+    <p class="sec-desc">Compteur ou point d'attention posé sur une icône ou un onglet.</p>
+    <div class="stage" data-insp="badge">
+      <div class="cell-demo"><span class="badge-host"><svg class="ico ico--lg"><use href="#i-pack"/></svg><span class="badge">3</span></span><div class="spec">compteur</div></div>
+      <div class="cell-demo"><span class="badge-host"><svg class="ico ico--lg"><use href="#i-bell"/></svg><span class="badge dot"></span></span><div class="spec">point</div></div>
+      <div class="cell-demo"><span class="badge">12</span><div class="spec">seul</div></div>
+      <div class="cell-demo"><span class="badge tint">Nouveau</span><div class="spec">teinté</div></div>
+    </div></section>
+
+  <!-- ================= EXTENSIONS MYCARD ================= -->
+  <section id="rarity"><h2 class="sec">Pastille de rareté</h2>
+    <p class="sec-desc">Extension MyCard. Point + libellé sur fond teinté à 16 % : la rareté se lit sans dépendre de la seule couleur.</p>
+    <div class="stage" data-insp="rarity"><span class="rarity common">Commune</span><span class="rarity uncommon">Peu commune</span><span class="rarity rare">Rare</span><span class="rarity epic">Épique</span><span class="rarity legendary">Légendaire</span></div></section>
+
+  <section id="coins"><h2 class="sec">Solde Card Coins</h2>
+    <p class="sec-desc">Extension MyCard. Pastille de verre fine dans la barre de navigation ; chiffres tabulaires.</p>
+    <div class="stage behind" data-insp="coins"><span class="coins mat mat-thin"><span class="coin">C</span>1 250</span><span class="coins" style="background:var(--fill-2)"><span class="coin">C</span>80</span></div></section>
+
+  <section id="collcard"><h2 class="sec">Tuile de carte</h2>
+    <p class="sec-desc">Extension MyCard. Illustration au format 5:7 (emplacement étiqueté), nom sur une ligne, rareté et nombre d'exemplaires.</p>
+    <div class="stage" style="align-items:flex-start">
+      <div class="coll-card" style="width:160px" data-insp="collcard"><div class="cc-art"><div class="cc-top"><span class="rarity rare">Rare</span><span class="cc-count mat-thin">×2</span></div><span class="ph-label">Illustration de carte</span></div><div><div class="cc-name">Gardien des marées</div><div class="cc-meta">Série Océan · n° 4</div></div></div>
+      <div class="coll-card" style="width:160px" data-insp="collcard"><div class="cc-art holo"><div class="cc-top"><span class="rarity legendary">Légendaire</span></div><span class="ph-label">Illustration de carte</span></div><div><div class="cc-name">Lanterne d'automne</div><div class="cc-meta">Série Forêt · n° 31</div></div></div>
+      <div class="coll-card" style="width:160px;opacity:.45" data-insp="collcard"><div class="cc-art" style="align-items:center;justify-content:center"><svg class="ico ico--lg c-2"><use href="#i-lock"/></svg></div><div><div class="cc-name">Non obtenue</div><div class="cc-meta">Série Océan · n° 5</div></div></div>
+    </div></section>
+</main>
+
+<script>
+/* ===== Fondations (valeurs lues en direct depuis :root) ===== */
+const cs=()=>getComputedStyle(document.documentElement);
+function renderSwatches(){document.querySelectorAll('[data-sw]').forEach(g=>{const s=cs();
+  g.innerHTML=g.dataset.sw.split(' ').map(n=>`<div class="sw"><div class="c" style="background:var(${n})"></div><div class="m"><div class="n">${n}</div><div class="v">${s.getPropertyValue(n).trim()}</div></div></div>`).join('');});}
+renderSwatches(); document.addEventListener('ds-theme',renderSwatches);
+
+const TYPE=[['t-large-title','Barlow Condensed 700 · 34/41','Collection'],['t-title1','Barlow Condensed 700 · 28/34','Série Océan'],['t-title2','Inter 700 · 22/28','Récemment obtenues'],['t-title3','Inter 600 · 20/25','Gardien des marées'],['t-headline','Inter 600 · 17/22','Booster du jour'],['t-body','Inter 400 · 17/22','Gardienne des côtes, elle allume les phares.'],['t-callout','Inter 400 · 16/21','Deux boosters gratuits restants.'],['t-subhead','Inter 400 · 15/20','Série Océan · n° 4'],['t-footnote','Inter 400 · 13/18','Obtenue le 12 décembre 2026'],['t-caption1','Inter 400 · 12/16','14 cartes sur 24'],['t-caption2','Inter 500 · 11/13','ILLUSTRATION DE CARTE']];
+typeList.innerHTML=TYPE.map(([n,m,s])=>`<div class="typerow"><div class="tk">.${n}<br>${m}</div><div class="${n}">${s}</div></div>`).join('');
+const SPACING=[['--sp-2',2],['--sp-4',4],['--sp-8',8],['--sp-12',12],['--sp-16',16],['--sp-20',20],['--sp-24',24],['--sp-32',32],['--sp-40',40],['--sp-48',48]];
+spacingList.innerHTML=SPACING.map(([n,v])=>`<div class="sprow"><div class="lbl">${n} · ${v}px</div><div class="bar" style="width:${v*4}px"></div></div>`).join('');
+radiiList.innerHTML=[['--r-xs',6],['--r-sm',10],['--r-md',14],['--r-lg',22],['--r-xl',28],['--r-full','pilule']].map(([n,v])=>`<div class="r" style="border-radius:var(${n})">${n}<br>${v}</div>`).join('');
+iconGrid.innerHTML=[...document.querySelectorAll('svg symbol')].map(s=>`<div class="it"><svg class="ico ico--lg"><use href="#${s.id}"/></svg><div class="nm">${s.id}</div></div>`).join('');
+/* calendrier : décembre 2026 commence un mardi */
+(function(){const d=['L','M','M','J','V','S','D'].map(x=>`<div class="dow">${x}</div>`);d.push(`<div class="d mute">30</div>`);
+ for(let i=1;i<=31;i++)d.push(`<div class="d${i===13?' today':''}${i===18?' sel':''}">${i}</div>`);
+ for(let i=1;i<=3;i++)d.push(`<div class="d mute">${i}</div>`);dpGrid.innerHTML=d.join('');})();
+document.querySelectorAll('input.slider').forEach(el=>{const f=()=>el.style.setProperty('--v',((el.value-el.min)/(el.max-el.min)*100)+'%');f();el.addEventListener('input',f);});
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||document.body.classList.contains('dev'))return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));}));
+
+/* ===== SPECS : une entrée par composant (inspecteur + Copier comme prompt) =====
+   token : {r:rôle, n:token, v:valeur, c:couleur de pastille} */
+const T=(r,n,v,c)=>({r,n,v,c});
+const SPECS={
+ navbar:{name:'Barre de navigation',file:'components/NavigationBar',desc:'Barre du haut. Variantes : inline (titre centré, bouton retour avec libellé de l\'écran précédent) et grand titre (écran racine, titre Barlow Condensed 34 sous la rangée de boutons). Matière chrome + séparateur quand le contenu défile dessous.',
+  props:[{n:'title',t:'string'},{n:'variant',t:"'inline' | 'large'",def:"'inline'"},{n:'backLabel',t:'string?',d:'Libellé du bouton retour'},{n:'trailing',t:'ReactNode?',d:'Actions à droite (icônes ou texte)'},{n:'translucent',t:'boolean',def:'true'}],
+  tokens:[T('fond','--mat-chrome','rgba(9,14,36,.80) + flou 40','rgba(9,14,36,.80)'),T('séparateur','--separator','rgba(160,180,255,.16)','rgba(160,180,255,.16)'),T('actions','--tint-ink','#7DB0FF','#7DB0FF'),T('titre inline','t-headline','Inter 600 17/22'),T('grand titre','t-large-title','Barlow Condensed 700 34/41')],
+  metrics:[['hauteur','44'],['cible bouton','44 × 44'],['marge titre large','16'],['icône','22 · trait 1,6']]},
+ tabbar:{name:'Barre d\'onglets',file:'components/TabBar',desc:'Navigation principale en bas, 4 onglets max (Collection, Boosters, Boutique, Profil). Icône 26 + libellé 10. Actif : teinte + trait 2. Badge possible.',
+  props:[{n:'items',t:'{icon,label,badge?}[]'},{n:'selected',t:'number'},{n:'onSelect',t:'(i:number)=>void'}],
+  tokens:[T('fond','--mat-chrome','rgba(9,14,36,.80)','rgba(9,14,36,.80)'),T('actif','--tint-ink','#7DB0FF','#7DB0FF'),T('inactif','--label-3','rgba(238,242,255,.45)','rgba(238,242,255,.45)'),T('badge','--sys-red','#FF453A','#FF453A')],
+  metrics:[['hauteur','49 + safe-area bas'],['icône','26'],['libellé','Inter 500 10/12']]},
+ toolbar:{name:'Barre d\'outils',file:'components/Toolbar',desc:'Actions contextuelles en bas de l\'écran (sélection, édition). Texte d\'état centré en caption.',
+  props:[{n:'leading',t:'ReactNode'},{n:'status',t:'string?'},{n:'trailing',t:'ReactNode'}],
+  tokens:[T('fond','--mat-chrome','rgba(9,14,36,.80)','rgba(9,14,36,.80)'),T('actions','--tint-ink','#7DB0FF','#7DB0FF'),T('état','--label-2','62 %','rgba(238,242,255,.62)'),T('destructif','--destructive-ink','#FF6961','#FF6961')],
+  metrics:[['hauteur','44'],['cible','44 × 44']]},
+ searchbar:{name:'Barre de recherche',file:'components/SearchBar',desc:'Champ arrondi avec loupe. « Annuler » apparaît au focus. États : repos, saisie.',
+  props:[{n:'value',t:'string'},{n:'placeholder',t:'string',def:"'Rechercher'"},{n:'onChange',t:'(v:string)=>void'},{n:'onCancel',t:'()=>void'}],
+  tokens:[T('fond','--fill-3','rgba(130,150,230,.12)','rgba(130,150,230,.12)'),T('placeholder','--label-3','45 %','rgba(238,242,255,.45)'),T('focus','--tint-ink','#7DB0FF','#7DB0FF')],
+  metrics:[['hauteur','36'],['rayon','--r-sm 10'],['padding','h 8']]},
+ lists:{name:'Liste',file:'components/List',desc:'Trois styles : plain, grouped, inset-grouped. Cellule : icône optionnelle (30, rayon 7), titre, sous-titre, détail, accessoire (chevron, toggle). Séparateur aligné sur le texte.',
+  props:[{n:'style',t:"'plain' | 'grouped' | 'insetGrouped'",def:"'insetGrouped'"},{n:'rows',t:'Row[]'},{n:'Row.icon',t:'{name,color}?'},{n:'Row.title',t:'string'},{n:'Row.subtitle',t:'string?'},{n:'Row.detail',t:'string?'},{n:'Row.accessory',t:"'chevron' | 'toggle' | 'none'"},{n:'Row.destructive',t:'boolean',def:'false'}],
+  tokens:[T('cellule','--grouped-cell','#111935','#111935'),T('séparateur','--separator','16 %','rgba(160,180,255,.16)'),T('sous-titre / détail','--label-2','62 %','rgba(238,242,255,.62)'),T('chevron','--label-3','45 %','rgba(238,242,255,.45)'),T('appui','--fill-4','8 %','rgba(130,150,230,.08)')],
+  metrics:[['hauteur min','44'],['padding','v 11 · h 16'],['rayon inset','--r-md 14'],['marge inset','16']]},
+ sectionhdr:{name:'En-tête & pied de section',file:'components/SectionHeader',desc:'En-tête en capitales 13 (ou « prominent » en titre 2) ; pied explicatif 13.',
+  props:[{n:'title',t:'string'},{n:'prominent',t:'boolean',def:'false'},{n:'footer',t:'string?'}],
+  tokens:[T('texte','--label-2','62 %','rgba(238,242,255,.62)'),T('prominent','--label','#EEF2FF','#EEF2FF'),T('style','t-footnote','Inter 400 13/18')],
+  metrics:[['padding haut','24'],['retrait','32']]},
+ card:{name:'Carte',file:'components/Card',desc:'Conteneur arrondi. Variantes : pleine (bg-2 + elev-1) et verre (mat-regular + liseré + elev-2) au-dessus d\'une illustration.',
+  props:[{n:'variant',t:"'solid' | 'glass'",def:"'solid'"},{n:'children',t:'ReactNode'},{n:'onPress',t:'()=>void?'}],
+  tokens:[T('fond plein','--bg-2','#0E1530','#0E1530'),T('fond verre','--mat-regular','rgba(22,32,68,.64) + flou 24','rgba(22,32,68,.64)'),T('liseré','--glass-edge','rgba(200,215,255,.14)','rgba(200,215,255,.14)'),T('ombre','--elev-2','halo bleuté')],
+  metrics:[['rayon','--r-lg 22'],['padding','16']]},
+ disclosure:{name:'Groupe dépliable',file:'components/DisclosureGroup',desc:'Titre + chevron qui pivote de 90° ; contenu secondaire masqué par défaut.',
+  props:[{n:'title',t:'string'},{n:'defaultOpen',t:'boolean',def:'false'},{n:'children',t:'ReactNode'}],
+  tokens:[T('fond','--grouped-cell','#111935','#111935'),T('chevron','--tint-ink','#7DB0FF','#7DB0FF'),T('corps','--label-2','62 %','rgba(238,242,255,.62)'),T('animation','--dur-base','250ms')],
+  metrics:[['hauteur titre','44'],['rayon','--r-md 14']]},
+ buttons:{name:'Bouton',file:'components/Button',desc:'Six styles HIG : plain, gray, tinted, bordered, borderedProminent, filled. Modificateur destructive. Tailles sm 32 / md 44 / lg 52. Icône optionnelle. États : repos, appui (échelle .97), désactivé. Un seul filled par écran.',
+  props:[{n:'label',t:'string'},{n:'variant',t:"'plain'|'gray'|'tinted'|'bordered'|'borderedProminent'|'filled'",def:"'filled'"},{n:'role',t:"'default' | 'destructive'",def:"'default'"},{n:'size',t:"'sm' | 'md' | 'lg'",def:"'md'"},{n:'icon',t:'IconName?'},{n:'disabled',t:'boolean',def:'false'},{n:'onPress',t:'()=>void'}],
+  tokens:[T('fond filled','--tint','#2B63F0','#2B63F0'),T('texte filled','--on-tint','#FFFFFF (5.07:1)','#FFFFFF'),T('texte plain/gray/tinted','--tint-ink','#7DB0FF','#7DB0FF'),T('fond tinted','--tint-soft','rgba(76,141,255,.20)','rgba(76,141,255,.20)'),T('fond gray','--fill-2','18 %','rgba(130,150,230,.18)'),T('destructif','--destructive','#D93A30 (4.57:1)','#D93A30'),T('désactivé','--label-4','24 %','rgba(238,242,255,.24)')],
+  metrics:[['rayon','--r-full'],['hauteur','32 / 44 / 52'],['padding','h 12 / 20 / 24'],['texte','Inter 600 17']]},
+ menus:{name:'Menu (pull-down / pop-up)',file:'components/Menu',desc:'Pull-down : actions ouvertes depuis un bouton, séparateur épais entre groupes, actions destructives en rouge en dernier. Pop-up : bouton affichant la valeur + chevrons haut/bas ; la liste coche l\'option active.',
+  props:[{n:'kind',t:"'pullDown' | 'popUp'"},{n:'items',t:'{label,icon?,destructive?}[]'},{n:'value',t:'string?',d:'pop-up uniquement'},{n:'onSelect',t:'(i)=>void'}],
+  tokens:[T('fond','--mat-thick','rgba(22,32,68,.78) + flou 32','rgba(22,32,68,.78)'),T('séparateur','--separator','16 %','rgba(160,180,255,.16)'),T('destructif','--destructive-ink','#FF6961','#FF6961'),T('ombre','--elev-3','halo')],
+  metrics:[['largeur min','240'],['ligne','44'],['rayon','--r-md 14']]},
+ segmented:{name:'Contrôle segmenté',file:'components/SegmentedControl',desc:'2 à 5 segments texte ou icône. Segment actif : pastille --bg-3 surélevée.',
+  props:[{n:'segments',t:'string[] | IconName[]'},{n:'selected',t:'number'},{n:'onChange',t:'(i)=>void'}],
+  tokens:[T('piste','--fill-3','12 %','rgba(130,150,230,.12)'),T('pastille','--bg-3','#172042','#172042'),T('texte','--label','#EEF2FF','#EEF2FF')],
+  metrics:[['hauteur','32 + 2×2'],['rayon','9 / 7'],['texte','Inter 500/600 13']]},
+ slider:{name:'Curseur',file:'components/Slider',desc:'Valeur continue. Piste 4, partie remplie teintée, pouce blanc 28. Icônes min/max facultatives.',
+  props:[{n:'value',t:'number'},{n:'min',t:'number',def:'0'},{n:'max',t:'number',def:'1'},{n:'onChange',t:'(v)=>void'},{n:'minIcon / maxIcon',t:'IconName?'}],
+  tokens:[T('rempli','--tint','#2B63F0','#2B63F0'),T('piste','--fill-1','24 %','rgba(130,150,230,.24)')],
+  metrics:[['piste','4'],['pouce','28'],['hauteur tactile','44']]},
+ stepper:{name:'Stepper',file:'components/Stepper',desc:'Deux boutons − / + sur remplissage gris ; le bouton se désactive à la borne.',
+  props:[{n:'value',t:'number'},{n:'min',t:'number'},{n:'max',t:'number'},{n:'step',t:'number',def:'1'},{n:'onChange',t:'(v)=>void'}],
+  tokens:[T('fond','--fill-2','18 %','rgba(130,150,230,.18)'),T('séparateur','--separator','16 %','rgba(160,180,255,.16)'),T('désactivé','--label-4','24 %','rgba(238,242,255,.24)')],
+  metrics:[['taille','94 × 32'],['rayon','--r-sm 10']]},
+ toggle:{name:'Interrupteur',file:'components/Toggle',desc:'Vert système activé (convention iOS), variante teintée. Pouce animé avec ressort. États : activé, désactivé, indisponible.',
+  props:[{n:'value',t:'boolean'},{n:'onChange',t:'(v)=>void'},{n:'tint',t:"'system' | 'brand'",def:"'system'"},{n:'disabled',t:'boolean',def:'false'}],
+  tokens:[T('activé','--sys-green','#30D158','#30D158'),T('teinté','--tint','#2B63F0','#2B63F0'),T('éteint','--fill-1','24 %','rgba(130,150,230,.24)'),T('ressort','--ease-spring','cubic-bezier(.34,1.56,.64,1)')],
+  metrics:[['taille','51 × 31'],['pouce','27']]},
+ pickers:{name:'Sélecteurs (roue, heure, date)',file:'components/Picker',desc:'Roue : valeurs courtes, ligne sélectionnée sur bande --fill-3, fondu haut/bas. Heure : deux colonnes. Date : calendrier compact, jour courant en teinte, sélection en pastille pleine.',
+  props:[{n:'kind',t:"'wheel' | 'time' | 'date'"},{n:'value',t:'string | Date'},{n:'options',t:'string[]?',d:'roue uniquement'},{n:'onChange',t:'(v)=>void'}],
+  tokens:[T('bande sélection','--fill-3','12 %','rgba(130,150,230,.12)'),T('valeur','--label','#EEF2FF','#EEF2FF'),T('autres','--label-3','45 %','rgba(238,242,255,.45)'),T('jour sélectionné','--tint','#2B63F0','#2B63F0'),T('aujourd\'hui','--tint-ink','#7DB0FF','#7DB0FF')],
+  metrics:[['ligne roue','36'],['jour','40 × 40'],['rayon','--r-md 14']]},
+ textfield:{name:'Champ de texte',file:'components/TextField',desc:'Libellé au-dessus, boîte sur --fill-3, anneau teinté au focus, aide ou erreur dessous. États : repos, focus, erreur, désactivé.',
+  props:[{n:'label',t:'string'},{n:'value',t:'string'},{n:'placeholder',t:'string?'},{n:'help',t:'string?'},{n:'error',t:'string?'},{n:'clearable',t:'boolean',def:'false'},{n:'disabled',t:'boolean',def:'false'}],
+  tokens:[T('fond','--fill-3','12 %','rgba(130,150,230,.12)'),T('focus','--tint-ink','#7DB0FF','#7DB0FF'),T('halo focus','--tint-soft','20 %','rgba(76,141,255,.20)'),T('erreur','--destructive-ink','#FF6961','#FF6961'),T('aide','--label-2','62 %','rgba(238,242,255,.62)')],
+  metrics:[['hauteur','44'],['rayon','--r-sm 10'],['padding','h 12']]},
+ texteditor:{name:'Éditeur de texte',file:'components/TextEditor',desc:'Zone multiligne redimensionnable, compteur de caractères aligné à droite.',
+  props:[{n:'value',t:'string'},{n:'maxLength',t:'number?'},{n:'placeholder',t:'string?'}],
+  tokens:[T('fond','--fill-3','12 %','rgba(130,150,230,.12)'),T('compteur','--label-3','45 %','rgba(238,242,255,.45)'),T('focus','--tint-ink','#7DB0FF','#7DB0FF')],
+  metrics:[['hauteur min','120'],['padding','12'],['rayon','--r-sm 10']]},
+ progress:{name:'Progression & activité',file:'components/Progress',desc:'Barre déterminée 4 (teinte, ou or pour MyCard+) et indicateur d\'activité circulaire 24 / 36.',
+  props:[{n:'value',t:'number (0–1)?',d:'absent = indéterminé (spinner)'},{n:'tone',t:"'tint' | 'gold'",def:"'tint'"},{n:'size',t:"'md' | 'lg'",def:"'md'"}],
+  tokens:[T('rempli','--tint','#2B63F0','#2B63F0'),T('premium','--gold','#F2C14E','#F2C14E'),T('piste','--fill-1','24 %','rgba(130,150,230,.24)'),T('spinner','--label-2','62 %','rgba(238,242,255,.62)')],
+  metrics:[['barre','4'],['spinner','24 / 36 · 900 ms']]},
+ pagecontrol:{name:'Contrôle de page',file:'components/PageControl',desc:'Points de 7 espacés de 9 ; point actif opaque. Pastille de verre fine sur une image.',
+  props:[{n:'count',t:'number'},{n:'current',t:'number'},{n:'onBackground',t:'boolean',def:'false'}],
+  tokens:[T('actif','--label','#EEF2FF','#EEF2FF'),T('inactif','--label-4','24 %','rgba(238,242,255,.24)'),T('pastille','--mat-thin','52 % + flou 18','rgba(22,32,68,.52)')],
+  metrics:[['point','7'],['écart','9']]},
+ sheet:{name:'Feuille',file:'components/Sheet',desc:'Modale partielle avec poignée, en-tête Annuler / titre / action en gras. Matière épaisse, voile derrière.',
+  props:[{n:'title',t:'string'},{n:'detents',t:"('medium'|'large')[]",def:"['medium','large']"},{n:'onCancel',t:'()=>void'},{n:'primaryAction',t:'{label,onPress}'}],
+  tokens:[T('fond','--mat-thick','78 % + flou 32','rgba(22,32,68,.78)'),T('voile','--scrim','rgba(3,6,18,.55)','rgba(3,6,18,.55)'),T('poignée','--label-4','24 %','rgba(238,242,255,.24)'),T('ombre','--elev-3','halo')],
+  metrics:[['rayon haut','--r-lg 22'],['poignée','36 × 5']]},
+ actionsheet:{name:'Feuille d\'actions',file:'components/ActionSheet',desc:'Titre facultatif, actions empilées (destructive en rouge), « Annuler » séparé en bas et en gras.',
+  props:[{n:'title',t:'string?'},{n:'actions',t:'{label,destructive?}[]'},{n:'onCancel',t:'()=>void'}],
+  tokens:[T('fond','--mat-thick','78 %','rgba(22,32,68,.78)'),T('action','--tint-ink','#7DB0FF','#7DB0FF'),T('destructif','--destructive-ink','#FF6961','#FF6961'),T('annuler','--bg-3','#172042','#172042')],
+  metrics:[['ligne','57'],['texte','Inter 20'],['rayon','--r-md 14']]},
+ alert:{name:'Alerte',file:'components/Alert',desc:'Titre + message centrés, 1 ou 2 boutons côte à côte (3+ empilés). L\'action sûre en gras ; destructive en rouge.',
+  props:[{n:'title',t:'string'},{n:'message',t:'string?'},{n:'actions',t:"{label,style:'default'|'cancel'|'destructive'}[]"}],
+  tokens:[T('fond','--mat-thick','78 %','rgba(22,32,68,.78)'),T('voile','--scrim','55 %','rgba(3,6,18,.55)'),T('bouton','--tint-ink','#7DB0FF','#7DB0FF'),T('destructif','--destructive-ink','#FF6961','#FF6961')],
+  metrics:[['largeur','270'],['rayon','--r-md 14'],['bouton','44']]},
+ popover:{name:'Popover',file:'components/Popover',desc:'Bulle ancrée avec flèche vers la source. Contenu court ; se ferme en touchant ailleurs.',
+  props:[{n:'anchor',t:'Ref'},{n:'edge',t:"'top'|'bottom'|'leading'|'trailing'",def:"'bottom'"},{n:'children',t:'ReactNode'}],
+  tokens:[T('fond','--mat-thick','78 %','rgba(22,32,68,.78)'),T('ombre','--elev-3','halo')],
+  metrics:[['largeur','260'],['padding','16'],['flèche','14']]},
+ contextmenu:{name:'Menu contextuel',file:'components/ContextMenu',desc:'Appui long : aperçu agrandi (×1,02, elev-3) + menu en matière épaisse dessous.',
+  props:[{n:'preview',t:'ReactNode'},{n:'items',t:'{label,icon,destructive?}[]'}],
+  tokens:[T('menu','--mat-thick','78 %','rgba(22,32,68,.78)'),T('aperçu','--elev-3','halo')],
+  metrics:[['écart','12'],['menu min','230']]},
+ activity:{name:'Vue d\'activité',file:'components/ActivityView',desc:'Feuille de partage : rangée défilante de destinataires (60, icône + libellé), puis liste d\'actions.',
+  props:[{n:'item',t:'{title,image?,url?}'},{n:'targets',t:'{label,icon,color}[]'},{n:'actions',t:'{label,icon}[]'}],
+  tokens:[T('fond','--mat-thick','78 %','rgba(22,32,68,.78)'),T('icône cible','--bg-3','#172042','#172042'),T('libellé','--label-2','62 %','rgba(238,242,255,.62)')],
+  metrics:[['cible','60 × 60'],['écart','16']]},
+ badge:{name:'Badge',file:'components/Badge',desc:'Compteur (min 18) ou point (10) sur une icône, avec contour de la couleur du fond. Variante teintée pour « Nouveau ».',
+  props:[{n:'value',t:'number | string?',d:'absent = point'},{n:'tone',t:"'alert' | 'tint'",def:"'alert'"}],
+  tokens:[T('fond','--sys-red','#FF453A','#FF453A'),T('teinté','--tint','#2B63F0','#2B63F0'),T('texte','#FFFFFF','blanc','#FFFFFF')],
+  metrics:[['hauteur','18'],['point','10'],['texte','Inter 600 12']]},
+ rarity:{name:'Pastille de rareté',file:'components/RarityPill',desc:'Extension MyCard. Point + libellé, fond à 16 % et contour à 35 % de la couleur de rareté.',
+  props:[{n:'rarity',t:"'common'|'uncommon'|'rare'|'epic'|'legendary'"}],
+  tokens:[T('commune','--rar-common','#9AA4B5','#9AA4B5'),T('peu commune','--rar-uncommon','#4FD08A','#4FD08A'),T('rare','--rar-rare','#4AA3FF','#4AA3FF'),T('épique','--rar-epic','#B06BFF','#B06BFF'),T('légendaire','--rar-legendary','#FFC233','#FFC233')],
+  metrics:[['hauteur','22'],['rayon','--r-full'],['texte','Inter 600 12']]},
+ coins:{name:'Solde Card Coins',file:'components/CoinBalance',desc:'Extension MyCard. Pièce or 20 + montant en chiffres tabulaires, pastille de verre fine.',
+  props:[{n:'amount',t:'number'},{n:'onPress',t:'()=>void?',d:'ouvre la boutique'}],
+  tokens:[T('pièce','--gold','#F2C14E','#F2C14E'),T('lettre','--on-gold','#2A1C00','#2A1C00'),T('fond','--mat-thin','52 %','rgba(22,32,68,.52)')],
+  metrics:[['hauteur','30'],['pièce','20'],['texte','Inter 600 15 tabular']]},
+ collcard:{name:'Tuile de carte',file:'components/CollectionCard',desc:'Extension MyCard. Illustration 5:7 (rayon 14), rareté et compteur ×N en haut, nom sur une ligne, série et numéro. Variantes : normale, holo (liseré + halo), non obtenue (cadenas, opacité .45).',
+  props:[{n:'name',t:'string'},{n:'set',t:'string'},{n:'number',t:'number'},{n:'rarity',t:'Rarity'},{n:'count',t:'number',def:'1'},{n:'holo',t:'boolean',def:'false'},{n:'locked',t:'boolean',def:'false'},{n:'image',t:'string?'}],
+  tokens:[T('emplacement','--placeholder','#1B2550','#1B2550'),T('nom','t-subhead 600','Inter 600 15/20'),T('méta','--label-2','62 %','rgba(238,242,255,.62)'),T('holo','--elev-2','halo bleuté')],
+  metrics:[['ratio','5:7'],['rayon','--r-md 14'],['écart','8']]},
+};
+
+/* ===== Copier comme prompt — par composant + « Installer le design system » =====
+   Chaque prompt AJOUTE si absent ou MET À JOUR sur place si le composant existe déjà.
+   L'appli MyCard est en React (Vite) : React est donc proposé en premier. */
+const LANGS=['React (TypeScript + CSS)','React Native','SwiftUI','Jetpack Compose (Kotlin)','Flutter (Dart)','HTML + CSS'];
+let promptLang=LANGS[0];
+langSel.innerHTML=LANGS.map(l=>`<option${l===promptLang?' selected':''}>${l}</option>`).join('');
+langSel.onchange=()=>promptLang=langSel.value;
+
+const varGroups={
+ 'Fonds & libellés':['--bg','--bg-2','--bg-3','--grouped-bg','--grouped-cell','--label','--label-2','--label-3','--label-4'],
+ 'Séparateurs & remplissages':['--separator','--separator-opaque','--fill-1','--fill-2','--fill-3','--fill-4'],
+ 'Teinte & destructif (chaque remplissage garde son --on-*)':['--tint','--on-tint','--tint-ink','--tint-soft','--tint-glow','--destructive','--on-destructive','--destructive-ink','--destructive-soft'],
+ 'Couleurs système':['--sys-red','--sys-orange','--sys-yellow','--sys-green','--sys-mint','--sys-teal','--sys-cyan','--sys-blue','--sys-indigo','--sys-purple','--sys-pink','--sys-brown','--sys-gray','--success','--warning','--info'],
+ 'Extensions MyCard':['--gold','--on-gold','--gold-soft','--rar-common','--rar-uncommon','--rar-rare','--rar-epic','--rar-legendary','--placeholder','--on-placeholder'],
+ 'Matières (fond + flou)':['--mat-ultrathin','--mat-ultrathin-blur','--mat-thin','--mat-thin-blur','--mat-regular','--mat-regular-blur','--mat-thick','--mat-thick-blur','--mat-chrome','--mat-chrome-blur','--mat-saturate','--glass-edge','--glass-highlight','--scrim'],
+ 'Espacements':['--sp-2','--sp-4','--sp-8','--sp-12','--sp-16','--sp-20','--sp-24','--sp-32','--sp-40','--sp-48','--gap-related','--gap-section','--gap-major','--gutter','--target-min'],
+ 'Rayons':['--r-xs','--r-sm','--r-md','--r-lg','--r-xl','--r-full'],
+ 'Élévation':['--elev-0','--elev-1','--elev-2','--elev-3'],
+ 'Typographie':['--font-body','--font-display','--font-mono'],
+ 'Mouvement':['--dur-fast','--dur-base','--dur-slow','--ease','--ease-spring'],
+ 'Icônes':['--icon-size','--icon-inline','--icon-large','--icon-stroke','--icon-cap','--icon-join']};
+function tokenLines(){const s=cs();const out=[];
+ for(const[g,names]of Object.entries(varGroups)){const rows=names.map(n=>{const v=s.getPropertyValue(n).trim();return v?`- ${n} = ${v}`:null;}).filter(Boolean);if(rows.length)out.push(`### ${g}`,...rows,'');}
+ return out;}
+function foundationsBody(){const L=[`## Fondations — tokens (source unique)`,`Définis chaque token ci-dessous comme constante nommée dans UN seul fichier de thème, idiomatique en ${promptLang} (variables CSS :root, objet de thème, asset catalog…). Les composants référencent les tokens par leur nom — jamais de valeur brute.`,'',...tokenLines(),`### Styles de texte (HIG)`];
+ TYPE.forEach(([n,m])=>L.push(`- ${n}: ${m}`));
+ L.push('',`### Règles`,`- Direction « Nuit bleutée, verre givré » : fond bleu-noir uni, verre givré (fond translucide + backdrop blur + liseré clair en haut), une seule teinte bleue pour toutes les actions.`,`- Chaque remplissage reste associé à son --on-* (contraste WCAG vérifié, texte ≥ 4,5:1). Le texte d'action sur fond sombre utilise --tint-ink, jamais --tint.`,`- Inter pour la lecture ; Barlow Condensed seulement pour large title et title 1.`,`- Coins continus, boutons en pilule, cibles ≥ 44 pt, zones sûres respectées.`,`- Icônes : trait 1,6 arrondi, jamais d'emoji ni de SF Symbols.`,`- Variante Jour optionnelle : mêmes noms de tokens, valeurs claires (voir styles.css :root[data-ds="jour"]).`);
+ return L.join('\n');}
+function buildPrompt(key){const s=SPECS[key];const L=[`# Ajouter ou mettre à jour le composant \`${s.name}\` — ${promptLang}`,'',
+ `Composant du design system MyCard (iOS HIG, « Nuit bleutée, verre givré »). Si un composant avec ce rôle EXISTE DÉJÀ dans le projet, modifie-le SUR PLACE pour correspondre à cette spec (la spec fait foi) — pas de doublon ; note toute rupture de props/tokens avec une consigne de migration. Sinon, crée-le en réutilisant les tokens et atomes existants et en suivant l'arborescence et le nommage du projet.`,'',`## Rôle`,s.desc,'',`## Props`];
+ s.props.forEach(p=>L.push(`- \`${p.n}\`: ${p.t}${p.def?` (défaut ${p.def})`:''}${p.d?` — ${p.d}`:''}`));
+ L.push('',`## Tokens (à définir/étendre dans la couche de fondation ; jamais en dur)`);s.tokens.forEach(t=>L.push(`- ${t.n} = ${t.v}   // ${t.r}`));
+ L.push('',`## Mesures`);s.metrics.forEach(([k,v])=>L.push(`- ${k} : ${v}`));
+ L.push('',`## Exigences`,`- Implémenter toutes les variantes et tous les états listés.`,`- Référencer les tokens par leur nom ; garder chaque remplissage avec son --on-* (WCAG ≥ 4,5:1).`,`- Cibles tactiles ≥ 44 pt ; libellés accessibles sur les boutons icône.`,`- Fournir du code ${promptLang} complet et fonctionnel + un court exemple d'utilisation.`);
+ return L.join('\n');}
+function copyPrompt(key){copyText(buildPrompt(key));toast(`Copié : ${SPECS[key].name} → ${promptLang}`);}
+function fullSystemPrompt(){const keys=Object.keys(SPECS);const L=[`# Installer ou mettre à jour TOUT le design system MyCard — ${promptLang}`,'',
+ `Mets en place ce design system en ${promptLang}. S'il n'existe pas, crée-le de zéro ; si des parties existent, mets-les à jour SUR PLACE pour correspondre à cette spec (elle fait foi) — modifier, ne pas dupliquer ; regrouper les ruptures avec des consignes de migration.`,'',
+ `## Ordre de construction`,`1. Implémenter la **couche de tokens** ci-dessous comme source unique.`,`2. Construire ensuite les composants. Ils sont indépendants — le travail peut être réparti entre plusieurs agents — mais **chaque composant importe la couche de tokens partagée de l'étape 1** ; ne jamais redéfinir localement couleurs ou tailles, sinon l'ensemble dérive. Nommage et états cohérents partout.`,`3. Réconcilier : un index des composants + une passe vérifiant que chaque composant ne référence que des tokens nommés.`,'','---','',foundationsBody(),'','---','',`## Composants (${keys.length})`];
+ keys.forEach(k=>{const s=SPECS[k];L.push('',`### ${s.name} — \`${s.file}\``,s.desc,`- props : ${s.props.map(p=>p.n+': '+p.t).join(', ')}`,`- tokens : ${s.tokens.map(t=>t.n).join(', ')}`,`- mesures : ${s.metrics.map(m=>m[0]+' '+m[1]).join(', ')}`);});
+ L.push('','## Règles',`- Une seule source de tokens ; les composants les référencent par nom.`,`- Garder chaque paire remplissage/--on-* (WCAG ≥ 4,5:1), le traitement du verre, la décision d'élévation et les rôles d'espacement.`,`- Livrer : le fichier de tokens, puis chaque composant avec un court exemple.`);
+ return L.join('\n');}
+function copyFullSystem(){copyText(fullSystemPrompt());toast(`Copié : design system complet (${Object.keys(SPECS).length} composants) → ${promptLang}`);}
+function copyText(t){try{navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t));}catch(e){fallbackCopy(t);}}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();}
+
+/* bouton « Copier comme prompt » ajouté automatiquement à chaque section décrite dans SPECS */
+document.querySelectorAll('main section[id]').forEach(sec=>{const key=sec.id;if(!SPECS[key])return;const h=sec.querySelector('h2.sec');if(!h)return;
+ const b=document.createElement('button');b.className='sec-prompt';b.type='button';b.textContent='Copier comme prompt';b.addEventListener('click',()=>copyPrompt(key));h.appendChild(b);});
+
+/* ===== Dev Mode + inspecteur ===== */
+function toggleDev(){const on=document.body.classList.toggle('dev');devToggle.classList.toggle('on',on);devToggle.textContent=on?'Dev Mode · activé':'Dev Mode';if(!on)closeInspector();}
+function closeInspector(){document.body.classList.remove('inspecting');document.querySelectorAll('.insp-sel').forEach(e=>e.classList.remove('insp-sel'));}
+document.addEventListener('click',e=>{if(e.target.closest('#inspector')||e.target.closest('#topctl'))return;if(!document.body.classList.contains('dev'))return;
+ const el=e.target.closest('[data-insp]');if(el&&SPECS[el.dataset.insp]){e.preventDefault();selectComp(el,el.dataset.insp);}},true);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/'/g,'&#39;');
+function selectComp(el,key){document.querySelectorAll('.insp-sel').forEach(x=>x.classList.remove('insp-sel'));el.classList.add('insp-sel');document.body.classList.add('inspecting');const s=SPECS[key];
+ const props=s.props.map(p=>`<div class="prop"><span class="pn">${esc(p.n)}</span> <span class="pt">${esc(p.t)}</span>${p.def?` <span class="pdef">= ${esc(p.def)}</span>`:''}${p.d?`<div class="pd">${esc(p.d)}</div>`:''}</div>`).join('');
+ const toks=s.tokens.map((t,i)=>`<div class="tok" data-i="${i}"><div class="tsw" style="background:${t.c||'var(--bg-3)'}"></div><div><div class="tn">${esc(t.n)}</div><div class="tr">${esc(t.r)}</div></div><div class="tv">${esc(t.v)}</div></div>`).join('');
+ const mets=s.metrics.map(([k,v])=>`<div class="metric"><span class="mk">${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
+ inspectorBody.innerHTML=`<div class="nm">${esc(s.name)}</div><div class="file">${esc(s.file)}</div><div class="desc">${esc(s.desc)}</div><h4>Propriétés</h4>${props}<h4>Tokens · toucher pour copier</h4>${toks}<h4>Mesures</h4>${mets}<button class="btn btn-filled btn-block copyprompt" id="inspCopy">Copier comme prompt</button>`;
+ inspectorBody.querySelectorAll('.tok').forEach(t=>t.onclick=()=>{const v=s.tokens[+t.dataset.i];copyText(v.n);toast('Copié '+v.n);});
+ inspCopy.onclick=()=>copyPrompt(key);}
+function toast(msg){const c=document.getElementById('copied');c.textContent=msg;c.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>c.classList.remove('show'),1500);}
+</script>
+</body>
+</html>
