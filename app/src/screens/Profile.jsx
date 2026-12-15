@@ -24,7 +24,7 @@ export function Profile() {
                 <span className="cam" aria-hidden="true"><IcoCamera /></span>
                 <input type="file" accept="image/*" id="f-avatar" onChange={e => { const f = e.target.files[0]; e.target.value = ''; if (f) toAvatar(f).then(setAvatar).catch(() => toast(tr('profile.photoBad'))); }} />
               </label>
-              <div className="grow"><b style={{ font: "700 20px 'Barlow Condensed',Tajawal,sans-serif" }}><NameTag user={user} member={member} /></b>{member && <span className="mbadge" style={{ marginInlineStart: 8 }}>MyCard+</span>}<small>{avatar ? tr('profile.photoChange') : tr('profile.photoAdd')}</small>
+              <div className="grow"><b className="acct-name"><NameTag user={user} member={member} /></b>{member && <span className="mbadge" style={{ marginInlineStart: 8 }}>MyCard+</span>}<small>{avatar ? tr('profile.photoChange') : tr('profile.photoAdd')}</small>
                 {avatar && <button type="button" className="link" id="avatar-del" style={{ padding: '4px 0' }} onClick={() => setAvatar(null)}>{tr('profile.photoRemove')}</button>}</div>
             </div>
             <div className="row"><div className="grow" id="set-loggedas">{tr('settings.loggedAs', { user })}{gAcct && <small id="set-gacct">{tr('auth.linked', { name: gAcct.name, email: gAcct.email })}</small>}</div></div>

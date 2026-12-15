@@ -10,7 +10,7 @@ import { packHTML, setPackVars, runPack } from '../lib/packOpen.js';
 import { thumbUrl } from '../lib/draw.js';
 import { Sheet, Screen } from '../components/ui.jsx';
 import { MemberPreview, MemberUpgrade } from '../components/MemberFx.jsx';
-import { IcoInfo, IcoLock } from '../components/icons.jsx';
+import { IcoInfo, IcoLock, IcoClose } from '../components/icons.jsx';
 
 const eurTxt = (v, lang) => new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR' }).format(v);
 const shopName = p => p.min ? tr('shop.tier', { r: rarName(p.min) }) : tr('shop.normal');
@@ -237,8 +237,8 @@ function PackRun({ pack }) {
     <div className="pk" id="pk" ref={ref} role="dialog" aria-modal="true" aria-label={tr('drop.pack')} tabIndex={-1}>
       <canvas className="pk-stars" aria-hidden="true" /><i className="pk-top" aria-hidden="true" /><div className="pk-flash" /><canvas className="pk-fx" />
       {stage === 'ready' || stage === 'torn' ? <button type="button" className="pk-skip" id="pk-skip" onClick={() => run.current && run.current.skip()}>{tr('drop.skip')}</button> : null}
-      <button type="button" className="pk-info" aria-label={tr('info.btn')} style={stage !== 'final' ? { right: 'max(14px, env(safe-area-inset-right, 0px))' } : undefined} onClick={() => setInfo(true)}>i</button>
-      {stage === 'final' && <button type="button" className="pk-close" id="pk-close" aria-label={tr('drop.close')} onClick={close}>✕</button>}   {/* on ne quitte qu'après avoir vu toutes les cartes */}
+      <button type="button" className="pk-info" aria-label={tr('info.btn')} style={stage !== 'final' ? { right: 'max(14px, env(safe-area-inset-right, 0px))' } : undefined} onClick={() => setInfo(true)}><IcoInfo /></button>
+      {stage === 'final' && <button type="button" className="pk-close" id="pk-close" aria-label={tr('drop.close')} onClick={close}><IcoClose /></button>}   {/* on ne quitte qu'après avoir vu toutes les cartes */}
       <div className="pk-world"><div className="pk-tilt"><div className="pk-bob"><div className="pk-stage">
         <div className="pk-portal" /><div className="pk-beam" /><i className="pk-spill" />
         <div className="pk-cardwrap" /><div className="pk-pack" id="pk-pack" />

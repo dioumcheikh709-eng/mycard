@@ -64,3 +64,15 @@ de `styles.css`. Les composants, le guide et le concept suivent automatiquement.
 Dans `index.html`, choisissez le langage (React est proposé en premier, l'appli MyCard étant en React),
 puis « Installer le design system » pour un prompt complet, ou « Copier comme prompt » sur un composant.
 Il est appliqué à l'appli par `app/src/styles/ds.css` (thème Nuit par défaut + formes iOS pour tous les thèmes).
+
+### Règles vérifiées dans l'appli (audit complet)
+
+- **Typographie** : Inter partout dans l'interface. Barlow Condensed seulement pour les grands titres d'écran,
+  le logo et les scènes plein écran (ouverture du booster, déblocage MyCard+). Barlow et Unbounded restent
+  réservées au dessin des cartes.
+- **Une seule couleur d'action** : tous les achats (boosters, thèmes, Card Coins) utilisent le bleu `--ds-tint`.
+  Le vert `--ds-ok` (plus foncé en thème Blanc) sert seulement à dire « offert / validé ». Les erreurs utilisent `--ds-destr-ink`.
+- **Champs** : fond `--ds-fill3`, gris iOS en thème Blanc pour rester visibles sur les feuilles blanches.
+- **Alertes** : boutons côte à côte, ou empilés (action en haut) quand les libellés sont longs.
+- **Messages brefs** : bulle arrondie centrée ; dans le studio, ils s'affichent en haut pour ne pas cacher les boutons.
+- **Écran du booster** : il reste sombre dans tous les thèmes (texte et bouton secondaire en clair).

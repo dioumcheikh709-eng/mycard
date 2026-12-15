@@ -36,11 +36,13 @@ export function AlertHost() {
     document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k);
   }, [alert, answer]);
   if (!alert) return null;
+  const stack = String(alert.yes).length + String(tr('confirm.continue')).length > 22;
+  const yesBtn = <button type="button" className={'btn ' + (alert.danger ? 'danger' : 'primary')} id="al-yes" onClick={() => answer(true)}>{alert.yes}</button>;
   return createPortal(
     <div className="scrim alert"><div className="box" role="alertdialog" aria-modal="true" aria-labelledby="al-t" aria-describedby="al-p">
       <h3 id="al-t">{alert.title}</h3><p id="al-p">{alert.text}</p>
-      <div className="btns"><button type="button" className="btn" ref={noRef} onClick={() => answer(false)}>{tr('confirm.continue')}</button>
-        <button type="button" className={'btn ' + (alert.danger ? 'danger' : 'primary')} id="al-yes" onClick={() => answer(true)}>{alert.yes}</button></div>
+      {/* comme sur iOS : côte à côte si les deux libellés tiennent, sinon empilés (action en haut, « continuer » en bas) */}
+      <div className={'btns' + (stack ? ' stack' : '')}>{stack && yesBtn}<button type="button" className="btn" ref={noRef} onClick={() => answer(false)}>{tr('confirm.continue')}</button>{!stack && yesBtn}</div>
     </div></div>, document.body);
 }
 

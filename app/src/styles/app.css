@@ -124,7 +124,7 @@ input[type=range]{width:100%;accent-color:var(--acc1);height:28px}
 .tile small{font:400 13px Inter,Tajawal,sans-serif;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile.new .tcov{display:grid;place-items:center;border:2px dashed var(--stroke);border-radius:14px;background:var(--glass)}
 .tile.new .tcov svg{width:46px;height:46px;opacity:.85}
-.tile .rk{position:absolute;top:6px;inset-inline-start:6px;min-width:26px;height:26px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:#ffc233;color:#111;font:700 14px 'Barlow Condensed',sans-serif}
+.tile .rk{position:absolute;top:6px;inset-inline-start:6px;min-width:26px;height:26px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:#ffc233;color:#111;font:700 13px Inter,sans-serif;font-variant-numeric:tabular-nums}
 .empty{display:grid;justify-items:center;gap:12px;padding:40px 12px;text-align:center}
 .empty p{margin:0;max-width:300px;font:400 15px/1.5 Inter,Tajawal,sans-serif;color:var(--mute)}
 
@@ -198,7 +198,7 @@ input[type=range]{width:100%;accent-color:var(--acc1);height:28px}
 @keyframes toast{from{opacity:0;transform:translate(-50%,16px)}}
 .app.studio-on .toast{bottom:calc(var(--sab) + 24px)}
 .prog{height:7px;border-radius:99px;background:var(--glass2);overflow:hidden}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,#6bd6ff,#ff6bd6);transition:width .12s linear}
+.prog i{display:block;height:100%;border-radius:inherit;background:var(--ds-tint);transition:width .12s linear}
 
 /* ---- accueil : langue et connexion ---- */
 .welcome{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
@@ -222,14 +222,14 @@ input[type=range]{width:100%;accent-color:var(--acc1);height:28px}
 .sso.a{background:#000;color:#fff}
 .sso small{margin-inline-start:auto;font:600 10px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(127,127,127,.2)}
 .g-btn{display:flex;justify-content:center;min-height:44px}
-.err{min-height:20px;margin:0;font:500 14px Inter,Tajawal,sans-serif;color:var(--hello)}
+.err{min-height:20px;margin:0;font:500 14px Inter,Tajawal,sans-serif;color:var(--ds-destr-ink)}   /* message d'erreur : rouge système */
 
 /* ---- boutique et concours ---- */
 .coins{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px 0 8px;border-radius:99px;background:rgba(0,0,0,.28);border:1px solid var(--stroke);font:700 17px Inter,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
 :root[data-theme=white] .coins{background:rgba(20,24,46,.8)}
 .free{display:flex;align-items:center;gap:16px;padding:16px;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07));border:1px solid var(--stroke)}
 .free .txt{display:grid;gap:7px;justify-items:start;min-width:0}
-.free h2{margin:0;font:700 28px/1 'Barlow Condensed',Tajawal,sans-serif}
+.free h2{margin:0;font:700 22px/28px Inter,Tajawal,sans-serif;letter-spacing:-.3px}
 .free p{margin:0;font:600 15px Inter,Tajawal,sans-serif}
 .sec-h{margin:10px 2px 0;font:700 22px 'Barlow Condensed',Tajawal,sans-serif;letter-spacing:.02em}
 .shop-grid,.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -252,10 +252,6 @@ input[type=range]{width:100%;accent-color:var(--acc1);height:28px}
 .shop-info .pr{display:inline-flex;align-items:center;gap:5px;font-weight:700}
 .shop-info .coin{width:14px;height:14px}
 .shop-badge{justify-self:start}
-.exp-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.exp-opt{color:var(--ink)}
-:root[data-theme=white] .exp-opt{border-color:var(--stroke);background:var(--glass)}
-.exp-ico svg{width:34px;height:34px}
 .tile.ent{cursor:default}
 .tile.ent:active{transform:none}
 details>summary{list-style:none}
@@ -348,7 +344,7 @@ details>summary::-webkit-details-marker{display:none}
 .theme-tile .btn.on{background:transparent;border:1.5px solid var(--ink);box-shadow:none;color:var(--ink)}
 
 /* photo de profil */
-.avatar{position:relative;flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc1),var(--acc2));color:#fff;font:700 26px 'Barlow Condensed',Tajawal,sans-serif;border:0;padding:0}
+.avatar{position:relative;flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc1),var(--acc2));color:#fff;font:600 26px Inter,Tajawal,sans-serif;border:0;padding:0}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar .cam{position:absolute;right:0;bottom:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
 .avatar .cam svg{width:14px;height:14px}
@@ -421,7 +417,7 @@ details.manage[open]>summary::after{transform:rotate(90deg)}
 /* ===== MyCard+ : aperçu des avantages ===== */
 .mpv{display:grid;gap:10px}
 .mpv-item{padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--stroke)}
-.mpv-item h4{margin:0 0 8px;font:700 16px 'Barlow Condensed',Tajawal,sans-serif;letter-spacing:.03em;text-transform:none}
+.mpv-item h4{margin:0 0 8px}
 .mpv-row{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:8px;margin-top:6px}
 .mpv-row small{font:600 12px Inter,Tajawal,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .mpacks{display:flex;flex-wrap:wrap;gap:5px}
@@ -431,10 +427,10 @@ details.manage[open]>summary::after{transform:rotate(90deg)}
 @keyframes mpk{from{opacity:0;transform:translateY(8px) scale(.6)}}
 .mpv-themes{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .mpv-themes .tsw{width:26px;height:26px}
-.mcheck{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#34c759;color:#fff;font:800 14px Inter,sans-serif;margin-inline-start:4px}
+.mcheck{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#30D158;color:#fff;font:700 14px Inter,sans-serif;margin-inline-start:4px}
 .mpv-price{display:flex;align-items:baseline;gap:10px;font:700 22px Inter,Tajawal,sans-serif}
 .mpv-price s{font-size:16px;font-weight:500;color:var(--mute)}
-.mpv-price b{color:#34c759}
+.mpv-price b{color:var(--ds-ok)}
 .mpct{padding:2px 8px;border-radius:99px;background:linear-gradient(135deg,#ffd76a,#f5b53d);color:#2a1c00;font:800 13px Inter,sans-serif}
 .mpv-gold{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:linear-gradient(135deg,rgba(255,215,106,.18),var(--glass) 60%)}
 .mgold-card{display:block;width:96px;aspect-ratio:3/5;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,200,80,.6)) drop-shadow(0 8px 14px rgba(0,0,0,.4))}
