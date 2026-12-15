@@ -453,6 +453,7 @@ details.manage[open]>summary::after{transform:rotate(90deg)}
 .bp:not(.ph0) .bp-stripes{transform:none;opacity:1;animation:bpstripes 5s linear infinite}
 .bp.ph3 .bp-stripes,.bp.ph4 .bp-stripes,.bp.ph5 .bp-stripes{background:repeating-linear-gradient(-62deg,rgba(255,226,120,.2) 0 34px,transparent 34px 110px)}
 @keyframes bpstripes{to{background-position:240px 0}}
+.bp-top{position:absolute;left:-40px;right:-40px;top:-40px;z-index:1;height:calc(var(--sat) + 110px);background:linear-gradient(#0d0730 40px,rgba(13,7,48,.8) calc(40px + 35%),rgba(13,7,48,0));pointer-events:none}   /* même couleur que la barre d'état */
 .bp-flash{position:absolute;inset:0;z-index:6;background:#fff;opacity:0;pointer-events:none}
 .bp.ph3 .bp-flash{animation:mflash .7s .32s ease-out both}
 @keyframes mflash{0%{opacity:0}15%{opacity:.95}100%{opacity:0}}

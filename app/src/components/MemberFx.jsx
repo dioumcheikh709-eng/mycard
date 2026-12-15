@@ -8,7 +8,7 @@ import { TEMPLATE, clone } from '../lib/cards.js';
 import { thumbUrl } from '../lib/draw.js';
 import { MEMBER, THEME_SHOP } from '../lib/shop.js';
 import { FREE_DROPS, MEMBER_DROPS } from '../lib/store.js';
-import { buzz } from '../state.jsx';
+import { buzz, useStatusColor } from '../state.jsx';
 import { Hello } from './ui.jsx';
 
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -94,6 +94,7 @@ const TILES = [
 
 /* Scène de déblocage MyCard+. onJoin est appelé quand le titre passe à l'or. */
 export function MemberUpgrade({ user, onJoin, onDone }) {
+  useStatusColor('#0d0730');   /* barre d'état assortie au haut de la scène */
   const shakeRef = useRef(null), cvRef = useRef(null), tilesRef = useRef(null);
   const [ph, setPh] = useState(0), [tiles, setTiles] = useState(0);
   useEffect(() => {
@@ -119,7 +120,7 @@ export function MemberUpgrade({ user, onJoin, onDone }) {
     <div className={'bp ph' + ph} id="member-up" role="dialog" aria-modal="true" aria-label="MyCard+">
       {/* la secousse s'applique à ce conteneur, que React ne réécrit jamais (sinon le fondu d'entrée se rejouerait) */}
       <div className="bp-in" ref={shakeRef}>
-      <div className="bp-bg" /><div className="bp-stripes" /><div className="bp-flash" /><canvas className="bp-fx" ref={cvRef} />
+      <div className="bp-bg" /><div className="bp-stripes" /><i className="bp-top" aria-hidden="true" /><div className="bp-flash" /><canvas className="bp-fx" ref={cvRef} />
       <div className="bp-head">
         <h2 className="bp-title" aria-label="MyCard+"><span className="t-silver">MYCARD+</span><span className="t-gold" aria-hidden="true">MYCARD+</span></h2>
         <div className="bp-stamp">{tr('member.up.unlocked')}</div>

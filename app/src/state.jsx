@@ -14,6 +14,16 @@ const THEMES = THEME_SHOP.map(t => t.k);
 const ownedKey = () => 'mycard-themes:' + uk(), avatarKey = () => 'mycard-avatar:' + uk();
 const readOwned = () => { try { const a = JSON.parse(lsGet(ownedKey()) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
 const cloneCard = c => ({ ...c, ab: { ...c.ab }, mv: (c.mv || []).map(m => ({ ...m })), rule: c.rule ? { ...c.rule } : c.rule, weak: [...(c.weak || ['G', '×2'])], pal: { ...c.pal } });
+/* Barre d'état du téléphone (heure, batterie) : sa couleur vient de la balise theme-color et du fond de la page.
+   La balise est remplacée (et pas seulement modifiée) pour que le navigateur relise la couleur tout de suite. */
+export function setStatusColor(c) {
+  document.querySelectorAll('meta[name=theme-color]').forEach(x => x.remove());
+  const m = document.createElement('meta'); m.name = 'theme-color'; m.content = c; document.head.appendChild(m);
+  document.documentElement.style.backgroundColor = c; document.body.style.backgroundColor = c;
+}
+const themeTop = () => getComputedStyle(document.documentElement).getPropertyValue('--top').trim() || '#070B1A';
+/* Écran plein (ouverture de booster, scène MyCard+) : la barre d'état prend sa couleur tant qu'il est ouvert, puis revient au thème. */
+export function useStatusColor(c) { useEffect(() => { if (!c) return; setStatusColor(c); return () => setStatusColor(themeTop()); }, [c]); }
 export const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* ignoré */ } };
 
 export function AppProvider({ children }) {
@@ -45,11 +55,7 @@ export function AppProvider({ children }) {
   useEffect(() => { setStorageFullHandler(() => toast(tr('toast.storageFull') !== 'toast.storageFull' ? tr('toast.storageFull') : 'Stockage plein : essaie avec des images plus petites.')); }, [toast]);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    const top = getComputedStyle(document.documentElement).getPropertyValue('--top').trim() || '#2443d4';
-    /* barre d'état du téléphone : la balise est remplacée (et pas seulement modifiée) pour que le navigateur relise la couleur tout de suite */
-    document.querySelectorAll('meta[name=theme-color]').forEach(x => x.remove());
-    const m = document.createElement('meta'); m.name = 'theme-color'; m.content = top; document.head.appendChild(m);
-    document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top;
+    setStatusColor(themeTop());
   }, [theme]);
 
   const ask = useCallback((title, text, yes, danger) => new Promise(res => setAlert({ title, text, yes, danger, res })), []);

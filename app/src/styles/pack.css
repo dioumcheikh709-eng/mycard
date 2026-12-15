@@ -43,6 +43,8 @@
   background:radial-gradient(120% 90% at 50% 62%,rgba(var(--lc-rgb),.26),#04060f 62%),#04060f}
 .pk[hidden]{display:none}
 .pk.on{opacity:1}
+/* haut d'écran : fondu vers la couleur de la barre d'état (#04060f), pour qu'il n'y ait pas de bande sous l'heure */
+.pk-top{position:absolute;left:0;right:0;top:0;z-index:4;height:calc(env(safe-area-inset-top,0px) + 70px);background:linear-gradient(#04060f,rgba(4,6,15,.85) 40%,rgba(4,6,15,0));pointer-events:none}
 .pk-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .pk-rays{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;pointer-events:none;opacity:0;transition:opacity 1.2s .3s;
   background:repeating-conic-gradient(from 0deg,rgba(var(--lc-rgb),.32) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 42%);mask:radial-gradient(circle,#000 0,transparent 42%);animation:pkspin 28s linear infinite}

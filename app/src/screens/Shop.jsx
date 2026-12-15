@@ -1,6 +1,6 @@
 /* Boutique : booster gratuit du jour, boosters à acheter, Card Coins (offres façon Brawl Stars), chances et couleurs. */
 import { useEffect, useRef, useState } from 'react';
-import { useApp, buzz } from '../state.jsx';
+import { useApp, buzz, useStatusColor } from '../state.jsx';
 import { tr } from '../lib/i18n.js';
 import { RARITIES, rarOf, rarName } from '../lib/cards.js';
 import { coins as readCoins, dropReady, useDrop, resetDrop, msToMidnight, DUP_COINS, CONTEST_COINS, dropsLeft, dropLimit, FREE_DROPS, MEMBER_DROPS } from '../lib/store.js';
@@ -219,6 +219,7 @@ export function PackOpening() {
   return pack ? <PackRun key={pack.id} pack={pack} /> : null;
 }
 function PackRun({ pack }) {
+  useStatusColor('#04060f');   /* barre d'état assortie au haut de l'écran du booster */
   const { setPack, setTab } = useApp();
   const ref = useRef(null), run = useRef(null);
   const [stage, setStage] = useState('summon');
@@ -234,7 +235,7 @@ function PackRun({ pack }) {
   const close = () => { if (run.current) run.current.stop(); setTimeout(() => setPack(null), 400); };
   return (
     <div className="pk" id="pk" ref={ref} role="dialog" aria-modal="true" aria-label={tr('drop.pack')} tabIndex={-1}>
-      <div className="pk-rays" /><div className="pk-flash" /><canvas className="pk-fx" />
+      <div className="pk-rays" /><i className="pk-top" aria-hidden="true" /><div className="pk-flash" /><canvas className="pk-fx" />
       {stage === 'ready' || stage === 'torn' ? <button type="button" className="pk-skip" id="pk-skip" onClick={() => run.current && run.current.skip()}>{tr('drop.skip')}</button> : null}
       <button type="button" className="pk-info" aria-label={tr('info.btn')} style={stage !== 'final' ? { right: 'max(14px, env(safe-area-inset-right, 0px))' } : undefined} onClick={() => setInfo(true)}>i</button>
       {stage === 'final' && <button type="button" className="pk-close" id="pk-close" aria-label={tr('drop.close')} onClick={close}>✕</button>}   {/* on ne quitte qu'après avoir vu toutes les cartes */}
