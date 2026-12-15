@@ -10,7 +10,7 @@ Application **React** pour créer, personnaliser et collectionner des cartes hol
 |---|---|
 | `app/` | **Code source** de l'application (React + Vite). C'est ici qu'on travaille. |
 | `app/src/screens/` | Écrans : accueil, bibliothèque, studio (carte + personnalisation), concours, boutique, profil. |
-| `app/src/lib/` | Moteurs sans React : effets holo et fluidité (`fxEngine.js`), dessin PNG/GIF (`draw.js`, `gif.js`), ouverture des boosters (`packOpen.js`), stockage, concours. |
+| `app/src/lib/` | Moteurs sans React : effets holo et fluidité (`fxEngine.js`), dessin PNG/GIF (`draw.js`, `gif.js`), ouverture des boosters (`packOpen.js`), ciel d'étoiles scintillantes des grands moments (`stars.js`), stockage, concours. |
 | `app/src/styles/ds.css` | Couche **design system** appliquée à l'appli : thème Nuit et formes iOS des composants communs (tous thèmes). |
 | `design-system/` | **Design system** de référence « Nuit bleutée, verre givré » (iOS HIG) : tokens, guide vivant, concept, icônes. |
 | `app/ios/`, `app/android/` | Projets natifs générés par Capacitor (à ouvrir dans Xcode / Android Studio). |

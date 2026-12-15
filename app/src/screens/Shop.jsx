@@ -235,7 +235,7 @@ function PackRun({ pack }) {
   const close = () => { if (run.current) run.current.stop(); setTimeout(() => setPack(null), 400); };
   return (
     <div className="pk" id="pk" ref={ref} role="dialog" aria-modal="true" aria-label={tr('drop.pack')} tabIndex={-1}>
-      <div className="pk-rays" /><i className="pk-top" aria-hidden="true" /><div className="pk-flash" /><canvas className="pk-fx" />
+      <canvas className="pk-stars" aria-hidden="true" /><i className="pk-top" aria-hidden="true" /><div className="pk-flash" /><canvas className="pk-fx" />
       {stage === 'ready' || stage === 'torn' ? <button type="button" className="pk-skip" id="pk-skip" onClick={() => run.current && run.current.skip()}>{tr('drop.skip')}</button> : null}
       <button type="button" className="pk-info" aria-label={tr('info.btn')} style={stage !== 'final' ? { right: 'max(14px, env(safe-area-inset-right, 0px))' } : undefined} onClick={() => setInfo(true)}>i</button>
       {stage === 'final' && <button type="button" className="pk-close" id="pk-close" aria-label={tr('drop.close')} onClick={close}>✕</button>}   {/* on ne quitte qu'après avoir vu toutes les cartes */}

@@ -445,14 +445,11 @@ details.manage[open]>summary::after{transform:rotate(90deg)}
 /* ===== MyCard+ : scène de déblocage (esprit passe de combat) ===== */
 .bp{position:fixed;inset:0;z-index:95;overflow:hidden;color:#fff;text-align:center;background:#07031a;animation:fadein .25s both}
 .bp-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(var(--sat) + 7vh) 16px calc(var(--sab) + 22px)}
-.bp-bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 28%,#4a2ad0 0,#24127a 38%,#100836 70%,#07031a 100%)}
+.bp-bg{position:absolute;inset:0;background:radial-gradient(100% 70% at 50% 30%,#2a1c86 0,#170e52 40%,#0b0628 72%,#07031a 100%)}
 .bp-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 26%,rgba(255,196,40,.85) 0,rgba(255,140,0,.35) 35%,transparent 70%);opacity:0;transition:opacity .5s .3s}
 .bp.ph3 .bp-bg::after,.bp.ph4 .bp-bg::after,.bp.ph5 .bp-bg::after{opacity:1}
-.bp-stripes{position:absolute;inset:-30%;background:repeating-linear-gradient(-62deg,rgba(255,255,255,.07) 0 34px,transparent 34px 110px);transform:translateX(70%);opacity:0;
-  transition:transform .5s cubic-bezier(.2,.9,.25,1),opacity .3s}
-.bp:not(.ph0) .bp-stripes{transform:none;opacity:1;animation:bpstripes 5s linear infinite}
-.bp.ph3 .bp-stripes,.bp.ph4 .bp-stripes,.bp.ph5 .bp-stripes{background:repeating-linear-gradient(-62deg,rgba(255,226,120,.2) 0 34px,transparent 34px 110px)}
-@keyframes bpstripes{to{background-position:240px 0}}
+/* ciel d'étoiles qui scintillent (lib/stars.js) : le fond se fait espace profond, l'or monte derrière en ph3 */
+.bp-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .bp-top{position:absolute;left:-40px;right:-40px;top:-40px;z-index:1;height:calc(var(--sat) + 110px);background:linear-gradient(#0d0730 40px,rgba(13,7,48,.8) calc(40px + 35%),rgba(13,7,48,0));pointer-events:none}   /* même couleur que la barre d'état */
 .bp-flash{position:absolute;inset:0;z-index:6;background:#fff;opacity:0;pointer-events:none}
 .bp.ph3 .bp-flash{animation:mflash .7s .32s ease-out both}
@@ -481,7 +478,6 @@ details.manage[open]>summary::after{transform:rotate(90deg)}
 .bp-tile{position:relative;display:flex;flex-direction:column;width:calc((100% - 20px)/3);aspect-ratio:.86;border-radius:9px;overflow:hidden;border:3px solid #ffe28a;
   background:radial-gradient(circle at 50% 34%,#ffe066 0,#f6a414 52%,#b35400 100%);box-shadow:0 0 22px rgba(255,170,30,.55),inset 0 0 0 2px rgba(255,255,255,.35);
   opacity:0;transform:translateY(70px) scale(.6) rotate(-8deg)}
-.bp-tile::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.2) 0 7px,transparent 7px 24px);pointer-events:none}
 .bp-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);background-size:260% 100%;background-position:160% 0;pointer-events:none}
 .bp-tile.in{animation:bptile .5s cubic-bezier(.2,1.55,.4,1) forwards}
 .bp-tile.in::after{animation:bptileshine .7s .35s ease-out both}

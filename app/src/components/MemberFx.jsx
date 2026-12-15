@@ -8,6 +8,7 @@ import { TEMPLATE, clone } from '../lib/cards.js';
 import { thumbUrl } from '../lib/draw.js';
 import { MEMBER, THEME_SHOP } from '../lib/shop.js';
 import { FREE_DROPS, MEMBER_DROPS } from '../lib/store.js';
+import { starfield } from '../lib/stars.js';
 import { buzz, useStatusColor } from '../state.jsx';
 import { Hello } from './ui.jsx';
 
@@ -95,17 +96,17 @@ const TILES = [
 /* Scène de déblocage MyCard+. onJoin est appelé quand le titre passe à l'or. */
 export function MemberUpgrade({ user, onJoin, onDone }) {
   useStatusColor('#0d0730');   /* barre d'état assortie au haut de la scène */
-  const shakeRef = useRef(null), cvRef = useRef(null), tilesRef = useRef(null);
+  const shakeRef = useRef(null), cvRef = useRef(null), skyRef = useRef(null), tilesRef = useRef(null);
   const [ph, setPh] = useState(0), [tiles, setTiles] = useState(0);
   useEffect(() => {
-    const fx = confetti(cvRef.current), q = calm(), timers = [], at = (ms, f) => timers.push(setTimeout(f, q ? 0 : ms));
+    const fx = confetti(cvRef.current), sky = starfield(skyRef.current), q = calm(), timers = [], at = (ms, f) => timers.push(setTimeout(f, q ? 0 : ms));
     const shake = big => { const r = shakeRef.current; if (!r || q) return; r.classList.remove('shake', 'shake2'); void r.offsetWidth; r.classList.add(big ? 'shake2' : 'shake'); };
     const W = () => innerWidth, H = () => innerHeight;
-    at(60, () => setPh(1));                                                        /* bandes diagonales */
+    at(60, () => setPh(1));                                                        /* le ciel s'allume */
     at(380, () => setPh(2));                                                       /* le titre s'écrase, en argent */
-    at(640, () => { shake(false); buzz(30); fx.sparks(W() / 2, H() * .26, 26); });
+    at(640, () => { shake(false); buzz(30); sky.pulse(.5); fx.sparks(W() / 2, H() * .26, 26); });
     at(1250, () => setPh(3));                                                      /* vague d'or dans le titre */
-    at(1620, () => { onJoin(); shake(true); buzz([50, 30, 120]); fx.burst(W() / 2, H() * .28, 170, 950); fx.burst(W() * .12, H() * .36, 60, 720); fx.burst(W() * .88, H() * .36, 60, 720); });
+    at(1620, () => { onJoin(); shake(true); buzz([50, 30, 120]); sky.pulse(1.2); fx.burst(W() / 2, H() * .28, 170, 950); fx.burst(W() * .12, H() * .36, 60, 720); fx.burst(W() * .88, H() * .36, 60, 720); });
     at(1850, () => setPh(4));                                                      /* tampon « DÉBLOQUÉ ! » */
     at(2050, () => { shake(false); buzz(25); });
     TILES.forEach((_, i) => at(2450 + i * 190, () => {
@@ -114,13 +115,13 @@ export function MemberUpgrade({ user, onJoin, onDone }) {
       if (el) at(260, () => { const r = el.getBoundingClientRect(); fx.sparks(r.left + r.width / 2, r.top + r.height / 2, 14); });
     }));
     at(2450 + TILES.length * 190 + 350, () => setPh(5));                           /* bouton */
-    return () => { timers.forEach(clearTimeout); fx.stop(); };
+    return () => { timers.forEach(clearTimeout); fx.stop(); sky.stop(); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return createPortal(
     <div className={'bp ph' + ph} id="member-up" role="dialog" aria-modal="true" aria-label="MyCard+">
       {/* la secousse s'applique à ce conteneur, que React ne réécrit jamais (sinon le fondu d'entrée se rejouerait) */}
       <div className="bp-in" ref={shakeRef}>
-      <div className="bp-bg" /><div className="bp-stripes" /><i className="bp-top" aria-hidden="true" /><div className="bp-flash" /><canvas className="bp-fx" ref={cvRef} />
+      <div className="bp-bg" /><canvas className="bp-stars" ref={skyRef} aria-hidden="true" /><i className="bp-top" aria-hidden="true" /><div className="bp-flash" /><canvas className="bp-fx" ref={cvRef} />
       <div className="bp-head">
         <h2 className="bp-title" aria-label="MyCard+"><span className="t-silver">MYCARD+</span><span className="t-gold" aria-hidden="true">MYCARD+</span></h2>
         <div className="bp-stamp">{tr('member.up.unlocked')}</div>

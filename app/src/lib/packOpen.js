@@ -1,5 +1,6 @@
 /* Ouverture d'un booster (plein écran) : invocation, six façons de déchirer le pack, quatre façons de sortir une carte,
    étincelles et éclairs aux couleurs de la chance. Code d'animation repris de la version d'origine, sans React. */
+import { starfield } from './stars.js';
 import { tr } from './i18n.js';
 import { rarOf, rarName, rarIdx, esc } from './cards.js';
 import { hex2rgb, flashOf } from './shop.js';
@@ -42,8 +43,8 @@ export function particles(cv) {
       if (p.s) { p.a += p.w * dt; p.y += p.vy * dt; x = W / 2 + Math.cos(p.a) * p.r * (1 - k * .35); y = p.y; }
       else { p.vy += p.gy * dt; p.x += p.vx * dt; p.y += p.vy * dt; x = p.x; y = p.y; }
       const al = p.s ? Math.sin(Math.PI * k) * .9 : (1 - k) * (1 - k);
-      g.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${al * .25})`; g.beginPath(); g.arc(x, y, p.z * 4, 0, 6.283); g.fill();
-      g.fillStyle = `rgba(255,255,255,${al * .9})`; g.beginPath(); g.arc(x, y, p.z * 1.1, 0, 6.283); g.fill(); return true;
+      g.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${al * .2})`; g.beginPath(); g.arc(x, y, p.z * 2.2, 0, 6.283); g.fill();
+      g.fillStyle = `rgba(255,255,255,${al * .9})`; g.beginPath(); g.arc(x, y, p.z * .75, 0, 6.283); g.fill(); return true;
     });
   }
   return {
@@ -67,7 +68,7 @@ const REVEALS = {
 /* Lance l'ouverture dans `root` (structure rendue par PackOpening.jsx). data : {cards,res,urls,luck,rgb,gain}. */
 export function runPack(root, data, opts) {
   const $ = s => root.querySelector(s);
-  const fx = particles($('.pk-fx'));
+  const fx = particles($('.pk-fx')), sky = starfield($('.pk-stars'));
   const pk = { on: true, stage: 'summon', idx: 0, cur: null, until: Date.now() + 1e9, tear: '', ...data };
   const pack = $('.pk-stage .pk-pack');
   const pkFlash = (col, o) => { const f = $('.pk-flash'); f.style.setProperty('--fc', col); f.style.setProperty('--fo', o); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
@@ -120,7 +121,7 @@ export function runPack(root, data, opts) {
     void root.offsetWidth; root.classList.add('on'); root.focus({ preventScroll: true });
     fx.start(pk.rgb, 30 + 120 * pk.luck);
     await wait(2000); if (!pk.on) return;
-    const r = pack.getBoundingClientRect(); pkFlash(`rgb(${pk.rgb})`, .3); fx.burst(r.left + r.width / 2, r.bottom, pk.rgb, 70, 340); buzz(20);   /* l'impact quand le pack se pose */
+    const r = pack.getBoundingClientRect(); pkFlash(`rgb(${pk.rgb})`, .3); sky.pulse(.5); fx.burst(r.left + r.width / 2, r.bottom, pk.rgb, 70, 340); buzz(20);   /* l'impact quand le pack se pose */
     await wait(300); if (!pk.on) return;
     pk.stage = 'ready'; pk.until = 0; pkHint('drop.tapOpen'); opts.onStage && opts.onStage('ready');
   }
@@ -136,7 +137,7 @@ export function runPack(root, data, opts) {
     pack.classList.add('torn'); const dur = T.run(top, sh); requestAnimationFrame(() => edge.classList.add('go'));
     an($('.pk-spill'), [{ opacity: 0 }, { opacity: .95, offset: .3 }, { opacity: .4 }], { duration: DUR(1100) });
     const [x, y] = pkAt(50, kind === 'slash' ? 14 : 15);
-    pkFlash(`rgb(${pk.rgb})`, .35 + .4 * pk.luck); fx.burst(x, y, pk.rgb, 70 + Math.round(120 * pk.luck), kind === 'shatter' ? 520 : 380); fx.rate(20 + 60 * pk.luck); buzz([40]);
+    pkFlash(`rgb(${pk.rgb})`, .35 + .4 * pk.luck); sky.pulse(.6 + .6 * pk.luck); fx.burst(x, y, pk.rgb, 70 + Math.round(120 * pk.luck), kind === 'shatter' ? 520 : 380); fx.rate(20 + 60 * pk.luck); buzz([40]);
     if (kind === 'shatter' || kind === 'split') shake();
     pk.until = Date.now() + Math.min(dur, 700);
     await wait(dur); if (pk.on && pk.stage === 'torn' && !pk.cur) pkHint('drop.tapNext');
@@ -160,7 +161,7 @@ export function runPack(root, data, opts) {
     const a = el.animate(R.kf, { duration: dur, easing: 'cubic-bezier(.3,.8,.4,1)', fill: 'forwards' }); a.onfinish = () => { el.classList.add('front'); el.style.zIndex = ''; a.cancel(); };
     await wait(R.dur * R.at); if (!pk.on || pk.cur !== el) return;
     const [cx, cy] = pkCenter(el);
-    pkFlash(col, flashOf(ri)); fx.burst(cx, cy, hex2rgb(col), 20 + ri * 30 + (leg ? 160 : 0), 300 + ri * 90); buzz(leg ? [30, 40, 30, 40, 160] : ri >= 3 ? [40, 30, 60] : [20]);
+    pkFlash(col, flashOf(ri)); sky.pulse(ri >= 3 || leg ? 1 : .35); fx.burst(cx, cy, hex2rgb(col), 20 + ri * 30 + (leg ? 160 : 0), 300 + ri * 90); buzz(leg ? [30, 40, 30, 40, 160] : ri >= 3 ? [40, 30, 60] : [20]);
     if (ri >= 3 || kind === 'slam') shake();
     if (leg) root.classList.add('legend');
     const rar = $('.pk-rar'); rar.style.setProperty('--rc', col); rar.classList.remove('go', 'legend'); $('.pk-rar .rar').textContent = rarName(c.rarity); $('.pk-count').textContent = tr('drop.cardNo', { i: i + 1, n: pk.cards.length });
@@ -178,6 +179,6 @@ export function runPack(root, data, opts) {
   summon();
   return {
     advance, skip() { if (pk.on && pk.stage !== 'final') final(); }, get stage() { return pk.stage; },
-    stop() { pk.on = false; fx.stop(); root.removeEventListener('pointerdown', onDown); root.removeEventListener('pointermove', onMove); root.classList.remove('on', 'legend'); },
+    stop() { pk.on = false; fx.stop(); sky.stop(); root.removeEventListener('pointerdown', onDown); root.removeEventListener('pointermove', onMove); root.classList.remove('on', 'legend'); },
   };
 }
